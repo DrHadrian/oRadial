@@ -1,5 +1,6 @@
 package de.drhadrian.oRadial.menu;
 
+import io.papermc.paper.event.player.PlayerArmSwingEvent;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
@@ -7,8 +8,6 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
-import org.bukkit.event.player.PlayerAnimationEvent;
-import org.bukkit.event.player.PlayerAnimationType;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractAtEntityEvent;
@@ -63,8 +62,8 @@ public final class MenuListener implements Listener {
 
     /** Left-click (in the air, on a block or on an entity): the client always sends the arm swing. */
     @EventHandler(priority = EventPriority.LOW)
-    public void onSwing(final PlayerAnimationEvent event) {
-        if (event.getAnimationType() == PlayerAnimationType.ARM_SWING && this.menus.isOpen(event.getPlayer().getUniqueId())) {
+    public void onSwing(final PlayerArmSwingEvent event) {
+        if (event.getHand() == EquipmentSlot.HAND && this.menus.isOpen(event.getPlayer().getUniqueId())) {
             this.guarded(event.getPlayer(), () -> this.menus.click(event.getPlayer()));
         }
     }

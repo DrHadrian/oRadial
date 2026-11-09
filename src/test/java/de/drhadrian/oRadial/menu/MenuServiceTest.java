@@ -6,14 +6,13 @@ import de.drhadrian.oRadial.support.PluginTestBase;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import net.kyori.adventure.translation.GlobalTranslator;
+import io.papermc.paper.event.player.PlayerArmSwingEvent;
 import org.bukkit.Location;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.event.player.PlayerAnimationEvent;
-import org.bukkit.event.player.PlayerAnimationType;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.inventory.EquipmentSlot;
@@ -68,7 +67,7 @@ class MenuServiceTest extends PluginTestBase {
     }
 
     private void leftClick(final Player clicker) {
-        this.server.getPluginManager().callEvent(new PlayerAnimationEvent(clicker, PlayerAnimationType.ARM_SWING));
+        this.server.getPluginManager().callEvent(new PlayerArmSwingEvent(clicker, EquipmentSlot.HAND));
     }
 
     private void ticks(final int count) {

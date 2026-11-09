@@ -29,6 +29,7 @@ java {
 tasks {
     compileJava {
         options.encoding = "UTF-8"
+        options.compilerArgs.add("-Xlint:deprecation") // name every deprecated API (guidelines: none allowed)
     }
 
     compileTestJava {
