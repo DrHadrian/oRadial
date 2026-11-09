@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="de.drhadrian.oRadial.config.ConfigDefaultsTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-11-09T15:57:55.699Z" hostname="runnervmwuk1x" time="0.319">
+  <properties/>
+  <testcase name="bundledConfigLoadsWithoutWarnings()" classname="de.drhadrian.oRadial.config.ConfigDefaultsTest" time="0.032"/>
+  <testcase name="customEntriesNeedALabelAndValidSettings()" classname="de.drhadrian.oRadial.config.ConfigDefaultsTest" time="0.032"/>
+  <testcase name="bundledConfigIsAtTheCurrentVersion()" classname="de.drhadrian.oRadial.config.ConfigDefaultsTest" time="0.025"/>
+  <testcase name="anUnknownIconFallsBackToPaper()" classname="de.drhadrian.oRadial.config.ConfigDefaultsTest" time="0.025"/>
+  <testcase name="invalidValuesFallBackToTheDefaultWithAWarning()" classname="de.drhadrian.oRadial.config.ConfigDefaultsTest" time="0.026"/>
+  <testcase name="aBrokenPermissionLeavesTheEntryOut()" classname="de.drhadrian.oRadial.config.ConfigDefaultsTest" time="0.043"/>
+  <testcase name="atMostEightEntries()" classname="de.drhadrian.oRadial.config.ConfigDefaultsTest" time="0.026"/>
+  <testcase name="unknownEntrySettingsAreReported()" classname="de.drhadrian.oRadial.config.ConfigDefaultsTest" time="0.026"/>
+  <testcase name="thePluginStartsWithoutConfigProblems()" classname="de.drhadrian.oRadial.config.ConfigDefaultsTest" time="0.017"/>
+  <testcase name="defaultsAreTheDocumentedOnes()" classname="de.drhadrian.oRadial.config.ConfigDefaultsTest" time="0.02"/>
+  <testcase name="freshCopyNeedsNoUpdate(Path)" classname="de.drhadrian.oRadial.config.ConfigDefaultsTest" time="0.036"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
