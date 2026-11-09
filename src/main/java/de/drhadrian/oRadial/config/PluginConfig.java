@@ -53,7 +53,7 @@ public record PluginConfig(String prefixName, MenuSettings menu, List<ConfigProb
         }
 
         final boolean requireSneak = r.bool("menu.require-sneak", true);
-        final double radius = r.decimal("menu.radius", 1.2, 0.5, 3.0);
+        final double radius = r.decimal("menu.radius", 1.0, 0.5, 3.0);
         final double iconSize = r.decimal("menu.icon-size", 0.45, 0.1, 1.5);
         final double hoverRadius = r.decimal("menu.hover-radius", 0.4, 0.1, 1.5);
         final double maxDistance = r.decimal("menu.max-distance", 5.0, 2.0, 10.0);

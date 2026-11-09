@@ -27,13 +27,31 @@ class RadialLayoutTest {
     }
 
     @Test
-    void entryZeroIsOnTopAndTheOthersFollowClockwise() {
+    void entriesGoClockwiseFromHalfAStepRightOfTheTop() {
         final RadialLayout.Ring ring = RadialLayout.around(CHEST, EYE, 4, 1.0);
         final Vec3 c = ring.center();
-        near(c.plus(new Vec3(0, 1, 0)), ring.slots().get(0));      // top
-        near(c.plus(ring.right()), ring.slots().get(1));            // right, as the viewer sees it
-        near(c.plus(new Vec3(0, -1, 0)), ring.slots().get(2));     // bottom
-        near(c.minus(ring.right()), ring.slots().get(3));           // left
+        final double d = Math.sqrt(0.5);
+        near(c.plus(ring.right().times(d)).plus(new Vec3(0, d, 0)), ring.slots().get(0));    // top right
+        near(c.plus(ring.right().times(d)).plus(new Vec3(0, -d, 0)), ring.slots().get(1));   // bottom right
+        near(c.minus(ring.right().times(d)).plus(new Vec3(0, -d, 0)), ring.slots().get(2));  // bottom left
+        near(c.minus(ring.right().times(d)).plus(new Vec3(0, d, 0)), ring.slots().get(3));   // top left
+    }
+
+    @Test
+    void twoEntriesSitLeftAndRight() {
+        final RadialLayout.Ring ring = RadialLayout.around(CHEST, EYE, 2, 1.0);
+        near(ring.center().plus(ring.right()), ring.slots().get(0));
+        near(ring.center().minus(ring.right()), ring.slots().get(1));
+    }
+
+    @Test
+    void theTopStaysFreeForTheNameTag() {
+        for (int count = 1; count <= MenuSettings.MAX_ENTRIES; count++) {
+            final RadialLayout.Ring ring = RadialLayout.around(CHEST, EYE, count, 1.0);
+            for (final Vec3 slot : ring.slots()) {
+                assertTrue(slot.y() - ring.center().y() < 0.95, count + " entries: nothing straight above the target");
+            }
+        }
     }
 
     @Test
@@ -90,10 +108,13 @@ class RadialLayoutTest {
     }
 
     @Test
-    void labelsSitUnderTheirIcon() {
-        final RadialLayout.Ring ring = RadialLayout.around(CHEST, EYE, 4, 1.0);
-        final Vec3 label = ring.labelAt(0, 0.4);
-        assertEquals(ring.slots().get(0).x(), label.x(), EPS);
-        assertTrue(label.y() < ring.slots().get(0).y() - 0.2);
+    void labelsGoOnTheOutsideOfTheRing() {
+        final RadialLayout.Ring two = RadialLayout.around(CHEST, EYE, 2, 1.0);
+        assertEquals(RadialLayout.LabelSide.RIGHT, two.labelSide(0));
+        assertEquals(RadialLayout.LabelSide.LEFT, two.labelSide(1));
+        final RadialLayout.Ring three = RadialLayout.around(CHEST, EYE, 3, 1.0);
+        assertEquals(RadialLayout.LabelSide.RIGHT, three.labelSide(0));
+        assertEquals(RadialLayout.LabelSide.BELOW, three.labelSide(1), "the bottom entry of an odd ring");
+        assertEquals(RadialLayout.LabelSide.LEFT, three.labelSide(2));
     }
 }

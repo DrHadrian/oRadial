@@ -12,7 +12,7 @@ import java.util.List;
  * @param maxDistance    the viewer must be at most this far from the target to open and keep the menu
  * @param timeoutSeconds the menu closes by itself after this long
  * @param panels         a dark panel behind each icon (highlighted when selected)
- * @param labels         a label under each icon (otherwise only the selected one is named, on the action bar)
+ * @param labels         a label beside each icon, outside the ring (otherwise only the selected one is named, on the action bar)
  * @param entries        the entries, in ring order (clockwise from the top)
  */
 public record MenuSettings(boolean requireSneak, double radius, double iconSize, double hoverRadius, double maxDistance,

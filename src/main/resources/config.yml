@@ -21,7 +21,7 @@ menu:
   # Only open on sneak + right-click (false: every right-click on a player opens it).
   require-sneak: true
   # Radius of the ring in blocks (0.5-3).
-  radius: 1.2
+  radius: 1.0
   # Size of an icon in blocks (0.1-1.5).
   icon-size: 0.45
   # How close your line of sight must pass an icon to select it, in blocks (0.1-1.5).
@@ -33,10 +33,10 @@ menu:
   timeout-seconds: 20
   # A dark panel behind each icon, highlighted in blue when selected.
   panels: true
-  # A label under each icon (false: only the selected one is named, on the action bar).
+  # A label beside each icon, on the outside of the ring (false: only the selected one is named, on the action bar).
   labels: true
 
-  # The entries, clockwise from the top (at most 8). Each one:
+  # The entries, clockwise around the player (at most 8; the top stays free for their name tag). Each one:
   #   icon:            the item shown, e.g. minecraft:name_tag
   #   action:          command  - runs the command as you (with your permissions), e.g. profile <player>
   #                    suggest  - sends you a chat line; clicking it puts the text into your chat box

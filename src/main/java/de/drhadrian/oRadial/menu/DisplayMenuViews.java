@@ -3,6 +3,7 @@ package de.drhadrian.oRadial.menu;
 import de.drhadrian.oRadial.Threads;
 import de.drhadrian.oRadial.text.Palette;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -45,6 +46,10 @@ public final class DisplayMenuViews implements MenuViews {
     /** A text display's background for one space at scale 1 (blocks): 4 px glyph + 1 px padding each side, 10 px high. */
     private static final float SPACE_WIDTH = 6 / 40f;
     private static final float SPACE_HEIGHT = 10 / 40f;
+    /** An average character of the default font with its spacing (blocks at scale 1), to place labels beside icons. */
+    private static final float CHAR_WIDTH = 6 / 40f;
+    /** Space between an icon and its label (blocks). */
+    private static final float LABEL_GAP = 0.08f;
     /** The panel is this much larger than the icon. */
     private static final float PANEL_FACTOR = 1.45f;
     private static final Color PANEL = Color.fromARGB(0xA0, 0x10, 0x12, 0x16);
@@ -79,6 +84,7 @@ public final class DisplayMenuViews implements MenuViews {
         final List<ItemDisplay> iconEntities = new ArrayList<>();
         final List<TextDisplay> panels = new ArrayList<>();
         final List<TextDisplay> labelEntities = new ArrayList<>();
+        final List<Vector3f> labelOffsets = new ArrayList<>();
         final List<Entity> all = new ArrayList<>();
         for (int i = 0; i < ring.slots().size(); i++) {
             if (settings.panels()) {
@@ -102,18 +108,20 @@ public final class DisplayMenuViews implements MenuViews {
             all.add(icon);
             if (settings.labels()) {
                 final Component label = labels.get(i);
-                final TextDisplay entity = this.spawn(viewer, at(world, ring.labelAt(i, iconSize)), TextDisplay.class, text -> {
+                final Vector3f offset = labelOffset(ring.labelSide(i), label, iconSize);
+                final TextDisplay entity = this.spawn(viewer, at(world, ring.slots().get(i)), TextDisplay.class, text -> {
                     text.text(label);
                     text.setBackgroundColor(LABEL_BACKGROUND);
                     text.setShadowed(true);
                     text.setLineWidth(200);
-                    text.setTransformation(scale(0.01f, 0));
+                    text.setTransformation(new Transformation(offset, new AxisAngle4f(), new Vector3f(0.01f), new AxisAngle4f()));
                 });
                 labelEntities.add(entity);
+                labelOffsets.add(offset);
                 all.add(entity);
             }
         }
-        return new View(this.threads, iconSize, labels, iconEntities, panels, labelEntities, all);
+        return new View(this.threads, iconSize, labels, iconEntities, panels, labelEntities, labelOffsets, all);
     }
 
     private <T extends Display> T spawn(final Player viewer, final Location at, final Class<T> type, final Consumer<T> setup) {
@@ -140,6 +148,24 @@ public final class DisplayMenuViews implements MenuViews {
         return (type == null ? ItemType.PAPER : type).createItemStack();
     }
 
+    /**
+     * Where a label sits relative to its icon, in the display's own frame (x is the viewer's right,
+     * y up, because the display always faces the viewer). Text displays grow upwards from their
+     * position and are centred horizontally, so side labels move by half their (estimated) width.
+     */
+    static Vector3f labelOffset(final RadialLayout.LabelSide side, final Component label, final float iconSize) {
+        final int chars = PlainTextComponentSerializer.plainText().serialize(label).length();
+        final float width = (chars * CHAR_WIDTH + 2 / 40f) * LABEL_SCALE;
+        final float height = SPACE_HEIGHT * LABEL_SCALE;
+        final float half = iconSize * PANEL_FACTOR / 2 + LABEL_GAP;
+        return switch (side) {
+            case RIGHT -> new Vector3f(half + width / 2, -height / 2, 0);
+            case LEFT -> new Vector3f(-half - width / 2, -height / 2, 0);
+            case ABOVE -> new Vector3f(0, half, 0);
+            case BELOW -> new Vector3f(0, -half - height, 0);
+        };
+    }
+
     /** Uniform scale, moved down by {@code down} (text displays grow upwards from their position). */
     private static Transformation scale(final float size, final float down) {
         return new Transformation(new Vector3f(0, -down, 0), new AxisAngle4f(), new Vector3f(size, size, size), new AxisAngle4f());
@@ -154,7 +180,7 @@ public final class DisplayMenuViews implements MenuViews {
 
     /** One menu's entities. */
     private record View(Threads threads, float iconSize, List<Component> labels, List<ItemDisplay> icons, List<TextDisplay> panels,
-                        List<TextDisplay> labelEntities, List<Entity> all) implements MenuView {
+                        List<TextDisplay> labelEntities, List<Vector3f> labelOffsets, List<Entity> all) implements MenuView {
 
         @Override
         public void appear() {
@@ -185,8 +211,8 @@ public final class DisplayMenuViews implements MenuViews {
             if (!this.labelEntities.isEmpty()) {
                 final TextDisplay label = this.labelEntities.get(slot);
                 label.text(this.labels.get(slot).color(selected ? Palette.HL : Palette.TEXT));
-                // Text displays grow upwards: half a line down keeps the label centred under its icon.
-                animate(label, scale(LABEL_SCALE, LABEL_SCALE * SPACE_HEIGHT / 2));
+                animate(label, new Transformation(this.labelOffsets.get(slot), new AxisAngle4f(),
+                    new Vector3f(LABEL_SCALE), new AxisAngle4f()));
             }
         }
 

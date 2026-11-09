@@ -58,7 +58,7 @@ class ConfigDefaultsTest extends PluginTestBase {
         assertEquals("Radial", config.prefixName());
         final MenuSettings menu = config.menu();
         assertTrue(menu.requireSneak());
-        assertEquals(1.2, menu.radius());
+        assertEquals(1.0, menu.radius());
         assertEquals(0.45, menu.iconSize());
         assertEquals(0.4, menu.hoverRadius());
         assertEquals(5.0, menu.maxDistance());
@@ -82,7 +82,7 @@ class ConfigDefaultsTest extends PluginTestBase {
         final RecordingLogger log = new RecordingLogger();
         final PluginConfig config = load(yaml, log);
         assertEquals("Radial", config.prefixName());
-        assertEquals(1.2, config.menu().radius());
+        assertEquals(1.0, config.menu().radius());
         assertEquals(20, config.menu().timeoutSeconds());
         assertTrue(config.menu().panels());
         assertEquals(4, config.problems().size(), config.problems().toString());

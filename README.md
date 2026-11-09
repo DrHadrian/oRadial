@@ -6,7 +6,7 @@ Radial menus around players for our vanilla-like SMP: sneak and right-click anot
 
 ## Overview
 
-- A ring of up to 8 entries floats between you and the player you clicked, facing you. Each entry is an item icon on a dark panel with its name underneath.
+- A ring of up to 8 entries floats between you and the player you clicked, facing you. Each entry is an item icon on a dark panel with its name beside it, on the outside of the ring so the player in the middle stays visible. The top stays free for their name tag.
 - The entry you look at grows, glows blue, and its name shows on your action bar. Left-click chooses it.
 - Only you see your menu. Other players and the target see nothing.
 - Built-in entries: **Message** (a clickable `/msg <player> ` line), **Copy name** (a clickable line that copies the name), **Stats** (opens their oStats profile, shown only when oStats is installed and you may see other profiles).
@@ -77,14 +77,14 @@ Entries can have their own `permission` in `config.yml` (the built-in Stats entr
 |---|---|---|---|
 | `prefix-name` | text, 1-32 characters | `Radial` | Name in the chat prefix (`Radial » …`) |
 | `menu.require-sneak` | true/false | `true` | Only sneak + right-click opens the menu (false: every right-click on a player) |
-| `menu.radius` | 0.5-3 | `1.2` | Radius of the ring in blocks |
+| `menu.radius` | 0.5-3 | `1.0` | Radius of the ring in blocks |
 | `menu.icon-size` | 0.1-1.5 | `0.45` | Size of an icon in blocks |
 | `menu.hover-radius` | 0.1-1.5 | `0.4` | How close your line of sight must pass an icon to select it (blocks) |
 | `menu.max-distance` | 2-10 | `5.0` | Furthest distance to open the menu; it closes when you move further away |
 | `menu.timeout-seconds` | 3-300 | `20` | The menu closes by itself after this long |
 | `menu.panels` | true/false | `true` | Dark panel behind each icon, blue when selected |
-| `menu.labels` | true/false | `true` | Name under each icon (false: only on the action bar) |
-| `menu.entries` | entries | Message, Copy name, Stats | The entries, clockwise from the top, at most 8 |
+| `menu.labels` | true/false | `true` | Name beside each icon, on the outside of the ring (false: only on the action bar) |
+| `menu.entries` | entries | Message, Copy name, Stats | The entries, clockwise from the top right, at most 8 |
 
 Each entry under `menu.entries.<name>` (names: lowercase letters, digits, `-`):
 

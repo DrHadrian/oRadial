@@ -7,13 +7,19 @@ import java.util.List;
  * Where the menu's entries float, and which one the viewer looks at.
  *
  * <p>The ring stands upright between the viewer and the target, a little in front of the target's
- * chest, facing the viewer. Entry 0 is at the top; the others follow clockwise as the viewer sees
- * them. Plain maths, no server objects.
+ * chest, facing the viewer. The entries go clockwise as the viewer sees them, starting half a step
+ * right of the top: the top itself stays free for the target's name tag, two entries sit left and
+ * right, four on the diagonals. Plain maths, no server objects.
  */
 public final class RadialLayout {
 
     /** How far the ring floats in front of the target, towards the viewer (blocks). */
     public static final double FORWARD = 0.6;
+    /** Entries further than this from the vertical axis (cosine of their angle) get their label beside them. */
+    static final double SIDE_THRESHOLD = 0.35;
+
+    /** Where a label sits next to its icon. */
+    public enum LabelSide { LEFT, RIGHT, ABOVE, BELOW }
 
     private RadialLayout() {
     }
@@ -25,17 +31,26 @@ public final class RadialLayout {
      * @param right     the viewer's right along the ring's plane (horizontal, length 1)
      * @param toViewer  horizontal direction from the target to the viewer (length 1)
      * @param slots     one position per entry
+     * @param angles    each entry's angle on the ring (radians, 0 = right, counter-clockwise as seen by the viewer)
      * @param radius    the ring's radius
      */
-    public record Ring(Vec3 center, Vec3 right, Vec3 toViewer, List<Vec3> slots, double radius) {
+    public record Ring(Vec3 center, Vec3 right, Vec3 toViewer, List<Vec3> slots, List<Double> angles, double radius) {
 
         public Ring {
             slots = List.copyOf(slots);
+            angles = List.copyOf(angles);
         }
 
-        /** Where an entry's label floats: under its icon. */
-        public Vec3 labelAt(final int slot, final double iconSize) {
-            return this.slots.get(slot).minus(Vec3.UP.times(iconSize * 0.5 + 0.18));
+        /** Which side of its icon an entry's label goes on: always away from the centre, so the target stays visible. */
+        public LabelSide labelSide(final int slot) {
+            final double cos = Math.cos(this.angles.get(slot));
+            if (cos > SIDE_THRESHOLD) {
+                return LabelSide.RIGHT;
+            }
+            if (cos < -SIDE_THRESHOLD) {
+                return LabelSide.LEFT;
+            }
+            return Math.sin(this.angles.get(slot)) > 0 ? LabelSide.ABOVE : LabelSide.BELOW;
         }
 
         /** Slightly behind a slot (seen from the viewer), for the panel behind an icon. */
@@ -60,11 +75,14 @@ public final class RadialLayout {
         final Vec3 right = new Vec3(toViewer.z(), 0, -toViewer.x());
         final Vec3 center = targetChest.plus(toViewer.times(FORWARD));
         final List<Vec3> slots = new ArrayList<>(count);
+        final List<Double> angles = new ArrayList<>(count);
+        final double step = 2 * Math.PI / count;
         for (int i = 0; i < count; i++) {
-            final double angle = Math.PI / 2 - i * 2 * Math.PI / count;
+            final double angle = Math.PI / 2 - step / 2 - i * step;
+            angles.add(angle);
             slots.add(center.plus(right.times(Math.cos(angle) * radius)).plus(Vec3.UP.times(Math.sin(angle) * radius)));
         }
-        return new Ring(center, right, toViewer, slots, radius);
+        return new Ring(center, right, toViewer, slots, angles, radius);
     }
 
     /**
