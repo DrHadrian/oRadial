@@ -14,6 +14,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
+import org.bukkit.event.player.PlayerInteractAtEntityEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.permissions.PermissionAttachment;
@@ -61,7 +62,8 @@ class MenuServiceTest extends PluginTestBase {
     }
 
     private boolean rightClick(final Player clicker, final Player clicked) {
-        final PlayerInteractEntityEvent event = new PlayerInteractEntityEvent(clicker, clicked, EquipmentSlot.HAND);
+        // What Paper 26.3 calls for a right-click on an entity: only the "interact at" event.
+        final PlayerInteractAtEntityEvent event = new PlayerInteractAtEntityEvent(clicker, clicked, new Vector(0, 1, 0), EquipmentSlot.HAND);
         this.server.getPluginManager().callEvent(event);
         return event.isCancelled();
     }
@@ -336,6 +338,22 @@ class MenuServiceTest extends PluginTestBase {
         this.openMenu();
         this.server.getPluginManager().disablePlugin(this.plugin);
         assertEquals(0, this.menus().openCount());
+    }
+
+    /** Older servers send a plain event too: it must neither open the menu nor choose twice. */
+    @Test
+    void thePlainInteractEventDoesNothingByItself() {
+        final PlayerInteractEntityEvent plain = new PlayerInteractEntityEvent(this.viewer, this.target, EquipmentSlot.HAND);
+        this.server.getPluginManager().callEvent(plain);
+        assertFalse(plain.isCancelled());
+        assertFalse(this.menus().isOpen(this.viewer.getUniqueId()));
+        this.openMenu();
+        this.lookAt(1);
+        this.ticks(MenuService.CLICK_GRACE_TICKS);
+        final PlayerInteractEntityEvent whileOpen = new PlayerInteractEntityEvent(this.viewer, this.target, EquipmentSlot.HAND);
+        this.server.getPluginManager().callEvent(whileOpen);
+        assertTrue(whileOpen.isCancelled());
+        assertTrue(this.menus().isOpen(this.viewer.getUniqueId()), "only the \"interact at\" event chooses");
     }
 
     @Test

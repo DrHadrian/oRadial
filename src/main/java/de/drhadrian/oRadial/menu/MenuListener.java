@@ -34,20 +34,23 @@ public final class MenuListener implements Listener {
         this.logger = logger;
     }
 
-    /** Right-click on an entity (also fires for the "interact at" variant, which shares this event's handler list). */
+    /**
+     * Right-click on an entity. Paper (26.3) only calls the "interact at" variant now; it shares this
+     * event's handler list. A plain event (older servers send both for one click) is only cancelled
+     * while a menu is open, so one click never counts twice.
+     */
     @EventHandler(priority = EventPriority.LOW)
     public void onInteractEntity(final PlayerInteractEntityEvent event) {
         final Player viewer = event.getPlayer();
+        final boolean at = event instanceof PlayerInteractAtEntityEvent;
         if (this.menus.isOpen(viewer.getUniqueId())) {
             event.setCancelled(true);
-            // Each right-click sends several events (both hands, "at" and plain): only one chooses.
-            if (event.getHand() == EquipmentSlot.HAND && !(event instanceof PlayerInteractAtEntityEvent)) {
+            if (at && event.getHand() == EquipmentSlot.HAND) {
                 this.guarded(viewer, () -> this.menus.click(viewer));
             }
             return;
         }
-        if (event.isCancelled() || event.getHand() != EquipmentSlot.HAND || event instanceof PlayerInteractAtEntityEvent
-            || !(event.getRightClicked() instanceof final Player target)) {
+        if (!at || event.isCancelled() || event.getHand() != EquipmentSlot.HAND || !(event.getRightClicked() instanceof final Player target)) {
             return;
         }
         if (this.menus.settings().requireSneak() && !viewer.isSneaking()) {
