@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="de.drhadrian.oRadial.command.CommandTreeTest" tests="7" skipped="0" failures="2" errors="0" timestamp="2026-11-09T15:20:03.464Z" hostname="runnervmwuk1x" time="0.835">
+  <properties/>
+  <testcase name="rootIsHiddenWithoutAnyPermission()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.36"/>
+  <testcase name="helpListsOnlyAllowedCommands()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.109"/>
+  <testcase name="infoSaysWhatThePluginDoes()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.077">
+    <failure message="org.opentest4j.AssertionFailedError: [Radial » Radial: a menu of icons around other players, only visible to you.,   • Sneak and right-click a player, look at an icon and left-click to choose it., Radial » Something went wrong. Please tell an admin.] ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: [Radial » Radial: a menu of icons around other players, only visible to you.,   • Sneak and right-click a player, look at an icon and left-click to choose it., Radial » Something went wrong. Please tell an admin.] ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at de.drhadrian.oRadial.command.CommandTreeTest.infoSaysWhatThePluginDoes(CommandTreeTest.java:128)
+</failure>
+  </testcase>
+  <testcase name="rootWithoutHelpPermissionSaysNoPermission()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.088"/>
+  <testcase name="consoleMayUseEverything()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.067"/>
+  <testcase name="playersOnlySeeTheSubcommandsTheyMayUse()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.043"/>
+  <testcase name="reloadReplies()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.087">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;[Radial » Configuration and language files reloaded.]&gt; but was: &lt;[Radial » Reloaded with 1 problems. Run /radial status for details.]&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;[Radial » Configuration and language files reloaded.]&gt; but was: &lt;[Radial » Reloaded with 1 problems. Run /radial status for details.]&gt;
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1199)
+	at de.drhadrian.oRadial.command.CommandTreeTest.reloadReplies(CommandTreeTest.java:136)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
