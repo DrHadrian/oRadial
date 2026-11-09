@@ -160,8 +160,12 @@ public final class MenuService {
             Texts.send(viewer, Msg.of("oradial.menu.unavailable"), Sounds.ERROR);
             return true;
         }
+        final List<Double> reaches = new ArrayList<>(entries.size());
+        for (int i = 0; i < entries.size(); i++) {
+            reaches.add(current.labels() ? (double) LabelMetrics.reach(ring.labelSide(i), labels.get(i), (float) current.iconSize()) : 0.0);
+        }
         final MenuSession session = new MenuSession(viewer.getUniqueId(), target.getUniqueId(), target.getName(), world.getUID(),
-            vec(targetAt), ring, entries, labels, view);
+            vec(targetAt), ring, RadialLayout.targets(ring, reaches), entries, labels, view);
         this.open.put(viewer.getUniqueId(), session);
         Threads.forPlayer(viewer, () -> viewer.playSound(Sounds.OPEN)); // already the viewer's thread: plays at once
         this.schedule(viewer, session);
@@ -200,7 +204,7 @@ public final class MenuService {
             }
             final Location eye = viewer.getEyeLocation();
             final org.bukkit.util.Vector look = eye.getDirection();
-            final int now = RadialLayout.hovered(vec(eye), new Vec3(look.getX(), look.getY(), look.getZ()), session.ring.slots(),
+            final int now = RadialLayout.hovered(vec(eye), new Vec3(look.getX(), look.getY(), look.getZ()), session.targets,
                 this.settings.hoverRadius());
             if (now != session.hovered) {
                 session.view.hover(session.hovered, now);

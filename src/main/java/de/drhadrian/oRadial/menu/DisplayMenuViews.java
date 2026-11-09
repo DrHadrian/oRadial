@@ -3,7 +3,8 @@ package de.drhadrian.oRadial.menu;
 import de.drhadrian.oRadial.Threads;
 import de.drhadrian.oRadial.text.Palette;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -39,23 +40,26 @@ public final class DisplayMenuViews implements MenuViews {
 
     /** Ticks the grow and highlight animations take. */
     private static final int ANIMATION_TICKS = 3;
-    /** A selected icon grows by this much. */
-    private static final float HOVER_GROWTH = 1.3f;
-    /** Labels are text displays at this scale. */
-    private static final float LABEL_SCALE = 0.55f;
-    /** A text display's background for one space at scale 1 (blocks): 4 px glyph + 1 px padding each side, 10 px high. */
-    private static final float SPACE_WIDTH = 6 / 40f;
+    /** A selected icon grows by this much, its panel and label a little less. */
+    private static final float ICON_GROWTH = 1.25f;
+    private static final float PANEL_GROWTH = 1.08f;
+    /**
+     * A text display's background for one space at scale 1 (blocks), measured in game: 3 px glyph
+     * + 1 px spacing + 1 px padding = 5 px wide, 10 px high.
+     */
+    private static final float SPACE_WIDTH = 5 / 40f;
     private static final float SPACE_HEIGHT = 10 / 40f;
-    /** An average character of the default font with its spacing (blocks at scale 1), to place labels beside icons. */
-    private static final float CHAR_WIDTH = 6 / 40f;
-    /** Space between an icon and its label (blocks). */
-    private static final float LABEL_GAP = 0.08f;
-    /** The panel is this much larger than the icon. */
-    private static final float PANEL_FACTOR = 1.45f;
-    private static final Color PANEL = Color.fromARGB(0xA0, 0x10, 0x12, 0x16);
-    private static final Color PANEL_HOVER = Color.fromARGB(0xC8, Palette.PRIMARY.red(), Palette.PRIMARY.green(), Palette.PRIMARY.blue());
-    private static final Color LABEL_BACKGROUND = Color.fromARGB(0x90, 0x00, 0x00, 0x00);
+    /**
+     * The background of a text display is not drawn centred on it: in game it sits about this share
+     * of its width to the right (measured on a screenshot), so the panel moves back by that much.
+     */
+    private static final float PANEL_SHIFT = 0.08f;
+    /** Panels and labels share one dark background; the selected entry's turn primary blue together. */
+    private static final Color BACKGROUND = Color.fromARGB(0xC0, 0x14, 0x16, 0x1B);
+    private static final Color SELECTED = Color.fromARGB(0xD8, Palette.PRIMARY.red(), Palette.PRIMARY.green(), Palette.PRIMARY.blue());
     private static final Color GLOW = Color.fromRGB(Palette.PRIMARY.value());
+    /** Label text: the palette's base text, white on the blue of a selected entry. */
+    private static final TextColor SELECTED_TEXT = NamedTextColor.WHITE;
 
     private final Plugin plugin;
     private final Threads threads;
@@ -88,10 +92,10 @@ public final class DisplayMenuViews implements MenuViews {
         final List<Entity> all = new ArrayList<>();
         for (int i = 0; i < ring.slots().size(); i++) {
             if (settings.panels()) {
-                final float panel = iconSize * PANEL_FACTOR;
+                final float panel = LabelMetrics.panelHalf(iconSize) * 2;
                 final TextDisplay entity = this.spawn(viewer, at(world, ring.behind(i, 0.04)), TextDisplay.class, text -> {
                     text.text(Component.text(" "));
-                    text.setBackgroundColor(PANEL);
+                    text.setBackgroundColor(BACKGROUND);
                     text.setTransformation(panelScale(panel, 0.01f));
                 });
                 panels.add(entity);
@@ -108,11 +112,11 @@ public final class DisplayMenuViews implements MenuViews {
             all.add(icon);
             if (settings.labels()) {
                 final Component label = labels.get(i);
-                final Vector3f offset = labelOffset(ring.labelSide(i), label, iconSize);
+                final Vector3f offset = LabelMetrics.offset(ring.labelSide(i), label, iconSize);
                 final TextDisplay entity = this.spawn(viewer, at(world, ring.slots().get(i)), TextDisplay.class, text -> {
-                    text.text(label);
-                    text.setBackgroundColor(LABEL_BACKGROUND);
-                    text.setShadowed(true);
+                    text.text(label.color(Palette.TEXT));
+                    text.setBackgroundColor(BACKGROUND);
+                    text.setShadowed(false);
                     text.setLineWidth(200);
                     text.setTransformation(new Transformation(offset, new AxisAngle4f(), new Vector3f(0.01f), new AxisAngle4f()));
                 });
@@ -148,34 +152,10 @@ public final class DisplayMenuViews implements MenuViews {
         return (type == null ? ItemType.PAPER : type).createItemStack();
     }
 
-    /**
-     * Where a label sits relative to its icon, in the display's own frame (x is the viewer's right,
-     * y up, because the display always faces the viewer). Text displays grow upwards from their
-     * position and are centred horizontally, so side labels move by half their (estimated) width.
-     */
-    static Vector3f labelOffset(final RadialLayout.LabelSide side, final Component label, final float iconSize) {
-        final int chars = PlainTextComponentSerializer.plainText().serialize(label).length();
-        final float width = (chars * CHAR_WIDTH + 2 / 40f) * LABEL_SCALE;
-        final float height = SPACE_HEIGHT * LABEL_SCALE;
-        final float half = iconSize * PANEL_FACTOR / 2 + LABEL_GAP;
-        return switch (side) {
-            case RIGHT -> new Vector3f(half + width / 2, -height / 2, 0);
-            case LEFT -> new Vector3f(-half - width / 2, -height / 2, 0);
-            case ABOVE -> new Vector3f(0, half, 0);
-            case BELOW -> new Vector3f(0, -half - height, 0);
-        };
-    }
-
     /** Uniform scale, moved down by {@code down} (text displays grow upwards from their position). */
     private static Transformation scale(final float size, final float down) {
         return new Transformation(new Vector3f(0, -down, 0), new AxisAngle4f(), new Vector3f(size, size, size), new AxisAngle4f());
     }
-
-    /**
-     * The background of a text display is not drawn centred on it: in game it sits about this share
-     * of its width to the right (measured on a screenshot), so the panel moves back by that much.
-     */
-    private static final float PANEL_SHIFT = 0.08f;
 
     /** A square panel of {@code size} blocks from the background of one space, centred on its position. */
     private static Transformation panelScale(final float size, final float grow) {
@@ -207,18 +187,19 @@ public final class DisplayMenuViews implements MenuViews {
 
         private void style(final int slot, final boolean selected) {
             final ItemDisplay icon = this.icons.get(slot);
-            animate(icon, scale(this.iconSize * (selected ? HOVER_GROWTH : 1f), 0));
+            animate(icon, scale(this.iconSize * (selected ? ICON_GROWTH : 1f), 0));
             icon.setGlowing(selected);
             if (!this.panels.isEmpty()) {
                 final TextDisplay panel = this.panels.get(slot);
-                panel.setBackgroundColor(selected ? PANEL_HOVER : PANEL);
-                animate(panel, panelScale(this.iconSize * PANEL_FACTOR, selected ? HOVER_GROWTH : 1f));
+                panel.setBackgroundColor(selected ? SELECTED : BACKGROUND);
+                animate(panel, panelScale(LabelMetrics.panelHalf(this.iconSize) * 2, selected ? PANEL_GROWTH : 1f));
             }
             if (!this.labelEntities.isEmpty()) {
                 final TextDisplay label = this.labelEntities.get(slot);
-                label.text(this.labels.get(slot).color(selected ? Palette.HL : Palette.TEXT));
+                label.setBackgroundColor(selected ? SELECTED : BACKGROUND);
+                label.text(this.labels.get(slot).color(selected ? SELECTED_TEXT : Palette.TEXT));
                 animate(label, new Transformation(this.labelOffsets.get(slot), new AxisAngle4f(),
-                    new Vector3f(LABEL_SCALE), new AxisAngle4f()));
+                    new Vector3f(LabelMetrics.LABEL_SCALE), new AxisAngle4f()));
             }
         }
 

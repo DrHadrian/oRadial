@@ -85,25 +85,69 @@ public final class RadialLayout {
         return new Ring(center, right, toViewer, slots, angles, radius);
     }
 
+    /** The part of an entry that selects it when looked at: from its icon to the end of its label. */
+    public record Target(Vec3 from, Vec3 to) {
+
+        public static Target point(final Vec3 at) {
+            return new Target(at, at);
+        }
+    }
+
     /**
-     * The entry the viewer looks at: the one closest to their line of sight, if that line passes
-     * within {@code hoverRadius} of it and it is in front of them; -1 for none.
+     * What the viewer can look at to select each entry: the icon and, with labels, the label too,
+     * which reaches outwards from the icon.
+     *
+     * @param reaches how far each entry's label reaches from its icon (0 without labels)
+     */
+    public static List<Target> targets(final Ring ring, final List<Double> reaches) {
+        final List<Target> out = new ArrayList<>(ring.slots().size());
+        for (int i = 0; i < ring.slots().size(); i++) {
+            final Vec3 icon = ring.slots().get(i);
+            final double reach = reaches.get(i);
+            final Vec3 towards = switch (ring.labelSide(i)) {
+                case RIGHT -> ring.right();
+                case LEFT -> ring.right().times(-1);
+                case ABOVE -> Vec3.UP;
+                case BELOW -> Vec3.UP.times(-1);
+            };
+            out.add(new Target(icon, icon.plus(towards.times(reach))));
+        }
+        return out;
+    }
+
+    /** {@link #hovered(Vec3, Vec3, List, double)} for icons only. */
+    public static int hoveredPoint(final Vec3 eye, final Vec3 direction, final List<Vec3> slots, final double hoverRadius) {
+        return hovered(eye, direction, slots.stream().map(Target::point).toList(), hoverRadius);
+    }
+
+    /** Points checked along a target (icon to label end). */
+    private static final int SAMPLES = 12;
+
+    /**
+     * The entry the viewer looks at: the one whose icon or label is closest to their line of sight,
+     * if that line passes within {@code hoverRadius} of it in front of them; -1 for none.
      *
      * @param direction where the viewer looks (length 1)
      */
-    public static int hovered(final Vec3 eye, final Vec3 direction, final List<Vec3> slots, final double hoverRadius) {
+    public static int hovered(final Vec3 eye, final Vec3 direction, final List<Target> targets, final double hoverRadius) {
         int best = -1;
         double bestDistance = hoverRadius;
-        for (int i = 0; i < slots.size(); i++) {
-            final Vec3 toSlot = slots.get(i).minus(eye);
-            final double along = toSlot.dot(direction);
-            if (along <= 0) {
-                continue; // behind the viewer
-            }
-            final double off = toSlot.minus(direction.times(along)).length();
-            if (off <= bestDistance) {
-                bestDistance = off;
-                best = i;
+        for (int i = 0; i < targets.size(); i++) {
+            final Target target = targets.get(i);
+            final int samples = target.from().equals(target.to()) ? 0 : SAMPLES;
+            for (int k = 0; k <= samples; k++) {
+                final Vec3 point = samples == 0 ? target.from()
+                    : target.from().plus(target.to().minus(target.from()).times((double) k / samples));
+                final Vec3 toPoint = point.minus(eye);
+                final double along = toPoint.dot(direction);
+                if (along <= 0) {
+                    continue; // behind the viewer
+                }
+                final double off = toPoint.minus(direction.times(along)).length();
+                if (off <= bestDistance) {
+                    bestDistance = off;
+                    best = i;
+                }
             }
         }
         return best;

@@ -23,9 +23,9 @@ menu:
   # Radius of the ring in blocks (0.5-3).
   radius: 1.0
   # Size of an icon in blocks (0.1-1.5).
-  icon-size: 0.45
-  # How close your line of sight must pass an icon to select it, in blocks (0.1-1.5).
-  hover-radius: 0.4
+  icon-size: 0.35
+  # How close your line of sight must pass an icon (or its label) to select it, in blocks (0.1-1.5).
+  hover-radius: 0.35
   # You must be at most this many blocks from the player to open the menu; it closes when you
   # move further away (2-10).
   max-distance: 5.0

@@ -24,7 +24,7 @@ Radial menus around players for our vanilla-like SMP: sneak and right-click anot
 ## How it works
 
 1. **Open:** sneak and right-click a player within 5 blocks (permission `oradial.command.player-menu`). NPCs, vanished players and you yourself don't open a menu.
-2. **Select:** look at an icon. It grows and glows, and the action bar names it (`Copy name · left-click to choose`).
+2. **Select:** look at an icon or its label. The icon grows and glows, its panel and label turn blue, and the action bar names it (`Copy name · left-click to choose`).
 3. **Choose:** left-click. A right-click on the player or a right-click with an item in your hand works too. Clicks in the first few ticks after opening are ignored, so the click that opened the menu never chooses something.
 4. **Close without choosing:** left-click while not looking at an icon, press the drop key, walk away, or wait (20 seconds by default).
 
@@ -78,8 +78,8 @@ Entries can have their own `permission` in `config.yml` (the built-in Stats entr
 | `prefix-name` | text, 1-32 characters | `Radial` | Name in the chat prefix (`Radial » …`) |
 | `menu.require-sneak` | true/false | `true` | Only sneak + right-click opens the menu (false: every right-click on a player) |
 | `menu.radius` | 0.5-3 | `1.0` | Radius of the ring in blocks |
-| `menu.icon-size` | 0.1-1.5 | `0.45` | Size of an icon in blocks |
-| `menu.hover-radius` | 0.1-1.5 | `0.4` | How close your line of sight must pass an icon to select it (blocks) |
+| `menu.icon-size` | 0.1-1.5 | `0.35` | Size of an icon in blocks |
+| `menu.hover-radius` | 0.1-1.5 | `0.35` | How close your line of sight must pass an icon or its label to select it (blocks) |
 | `menu.max-distance` | 2-10 | `5.0` | Furthest distance to open the menu; it closes when you move further away |
 | `menu.timeout-seconds` | 3-300 | `20` | The menu closes by itself after this long |
 | `menu.panels` | true/false | `true` | Dark panel behind each icon, blue when selected |

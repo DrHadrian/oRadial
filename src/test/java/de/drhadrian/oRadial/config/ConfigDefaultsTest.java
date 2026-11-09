@@ -59,8 +59,8 @@ class ConfigDefaultsTest extends PluginTestBase {
         final MenuSettings menu = config.menu();
         assertTrue(menu.requireSneak());
         assertEquals(1.0, menu.radius());
-        assertEquals(0.45, menu.iconSize());
-        assertEquals(0.4, menu.hoverRadius());
+        assertEquals(0.35, menu.iconSize());
+        assertEquals(0.35, menu.hoverRadius());
         assertEquals(5.0, menu.maxDistance());
         assertEquals(20, menu.timeoutSeconds());
         assertTrue(menu.panels());
