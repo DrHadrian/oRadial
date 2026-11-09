@@ -224,6 +224,9 @@ public final class MenuService {
                 session.view.hover(session.hovered, now);
                 session.hovered = now;
                 session.actionBarAt = -1000;
+                if (now >= 0 && this.settings.hoverSound()) {
+                    Threads.forPlayer(viewer, () -> viewer.playSound(Sounds.HOVER)); // the viewer's thread already: plays at once
+                }
             }
             if (session.age - session.actionBarAt >= ACTION_BAR_TICKS) {
                 viewer.sendActionBar(now < 0 ? Msg.of("oradial.menu.hint")

@@ -65,6 +65,7 @@ class ConfigDefaultsTest extends PluginTestBase {
         assertEquals(20, menu.timeoutSeconds());
         assertTrue(menu.panels());
         assertTrue(menu.labels());
+        assertTrue(menu.hoverSound());
         assertEquals(List.of(
             new MenuEntry("message", "minecraft:writable_book", EntryAction.SUGGEST, "/msg <player> ", Map.of(), null, null),
             new MenuEntry("copy-name", "minecraft:name_tag", EntryAction.COPY, "<player>", Map.of(), null, null),

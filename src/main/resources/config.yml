@@ -35,6 +35,8 @@ menu:
   panels: true
   # A label beside each icon, on the outside of the ring (false: only the selected one is named, on the action bar).
   labels: true
+  # A very quiet tick when your selection moves onto an entry.
+  hover-sound: true
 
   # The entries, clockwise around the player (at most 8; the top stays free for their name tag). Each one:
   #   icon:            the item shown, e.g. minecraft:name_tag

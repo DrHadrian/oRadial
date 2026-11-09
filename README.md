@@ -25,7 +25,7 @@ Radial menus around players for our vanilla-like SMP: sneak and right-click anot
 ## How it works
 
 1. **Open:** sneak and right-click a player within 5 blocks (permission `oradial.command.player-menu`). NPCs, vanished players and you yourself don't open a menu.
-2. **Select:** look at an icon or its label. The icon grows, its panel gets a blue frame, its label turns blue, and the action bar names it (`Copy name · left-click to choose`).
+2. **Select:** look at an icon or its label. The icon grows, its panel gets a blue frame, its label turns blue, a very quiet tick plays, and the action bar names it (`Copy name · left-click to choose`).
 3. **Choose:** left-click. A right-click on the player or a right-click with an item in your hand works too. Clicks in the first few ticks after opening are ignored, so the click that opened the menu never chooses something.
 4. **Close without choosing:** left-click while not looking at an icon, press the drop key, walk away, or wait (20 seconds by default).
 
@@ -84,6 +84,7 @@ Entries can have their own `permission` in `config.yml` (the built-in Stats entr
 | `menu.max-distance` | 2-10 | `5.0` | Furthest distance to open the menu; it closes when you move further away |
 | `menu.timeout-seconds` | 3-300 | `20` | The menu closes by itself after this long |
 | `menu.panels` | true/false | `true` | Dark panel behind each icon, blue when selected |
+| `menu.hover-sound` | true/false | `true` | A very quiet tick when your selection moves onto an entry |
 | `menu.labels` | true/false | `true` | Name beside each icon, on the outside of the ring (false: only on the action bar) |
 | `menu.entries` | entries | Message, Copy name, Stats | The entries, clockwise from the top right, at most 8 |
 

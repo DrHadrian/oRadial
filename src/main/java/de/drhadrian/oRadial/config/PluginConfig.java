@@ -60,10 +60,11 @@ public record PluginConfig(String prefixName, MenuSettings menu, List<ConfigProb
         final int timeout = r.integer("menu.timeout-seconds", 20, 3, 300);
         final boolean panels = r.bool("menu.panels", true);
         final boolean labels = r.bool("menu.labels", true);
+        final boolean hoverSound = r.bool("menu.hover-sound", true);
         final List<MenuEntry> entries = entries(c, r, knownItem);
 
         return new PluginConfig(prefixName,
-            new MenuSettings(requireSneak, radius, iconSize, hoverRadius, maxDistance, timeout, panels, labels, entries),
+            new MenuSettings(requireSneak, radius, iconSize, hoverRadius, maxDistance, timeout, panels, labels, hoverSound, entries),
             r.problems());
     }
 
