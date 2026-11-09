@@ -97,7 +97,7 @@ oradial:
     languages-skipped: "skipped"
     languages-not-saved: "couldn't be saved"
     dependencies-none: "None"
-    dependencies-hidden: "<names> not installed, their menu entries are hidden"
+    dependencies-hidden: "<names> not installed (entries hidden)"
     menu-value: "<entries> entries · <open> open"
     menu-empty: "no entries, the menu can't open (menu.entries in config.yml)"
     see-log: "see the server log"

@@ -14,7 +14,8 @@ import java.util.Set;
 
 /**
  * oRadial needs no other plugin. Menu entries can name one ({@code requires-plugin}, e.g. oStats):
- * those plugins are listed with their versions, and a missing one is a warning (its entries are hidden).
+ * those plugins are listed with their versions. A missing one is no problem (its entries are simply
+ * hidden, which is what requires-plugin is for), so it is named in the line but stays OK.
  */
 public final class DependenciesCheck implements HealthCheck {
 
@@ -54,13 +55,14 @@ public final class DependenciesCheck implements HealthCheck {
                 missing.add(name);
             }
         }
-        final Component value = present.isEmpty()
-            ? Component.translatable(this.namespace + ".status.dependencies-none")
-            : Component.text(String.join(", ", present));
-        if (missing.isEmpty()) {
-            return Result.ok(value);
+        final List<Component> parts = new ArrayList<>();
+        if (!present.isEmpty()) {
+            parts.add(Component.text(String.join(", ", present)));
         }
-        return Result.warn(value, Component.translatable(this.namespace + ".status.dependencies-hidden",
-            Argument.string("names", String.join(", ", missing))));
+        if (!missing.isEmpty()) {
+            parts.add(Component.translatable(this.namespace + ".status.dependencies-hidden",
+                Argument.string("names", String.join(", ", missing))));
+        }
+        return Result.ok(Reasons.join(parts, " · "));
     }
 }

@@ -40,10 +40,10 @@ class HealthChecksTest extends PluginTestBase {
     }
 
     @Test
-    void entriesForAMissingPluginAreAWarning() throws Exception {
+    void entriesForAMissingPluginAreNamedButNoProblem() throws Exception {
         final HealthCheck.Result result = new DependenciesCheck("oradial", this.plugin.menus(), this.server.getPluginManager()).run();
-        assertEquals(HealthCheck.State.WARN, result.state(), "the default stats entry needs oStats");
-        assertEquals("oStats not installed, their menu entries are hidden", plain(result.reason()));
+        assertEquals(HealthCheck.State.OK, result.state(), "hiding them is what requires-plugin is for");
+        assertEquals("oStats not installed (entries hidden)", plain(result.value()));
     }
 
     @Test
@@ -55,11 +55,10 @@ class HealthChecksTest extends PluginTestBase {
     }
 
     @Test
-    void startupChecksFindNothingButTheMissingOptionalPlugin() {
+    void startupChecksFindNoProblems() {
         final HealthReport report = this.plugin.diagnostics().runner().run(true).join();
         final java.util.List<String> ids = report.problems().stream().map(HealthReport.Entry::id).toList();
-        assertTrue(ids.contains("dependencies"), ids.toString());
         // The simulated server may report a Minecraft version this release wasn't tested with.
-        assertTrue(java.util.Set.of("dependencies", "version").containsAll(ids), report.toString());
+        assertTrue(java.util.Set.of("version").containsAll(ids), report.toString());
     }
 }
