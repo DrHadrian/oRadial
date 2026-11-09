@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="de.drhadrian.oRadial.command.CommandTreeTest" tests="7" skipped="0" failures="1" errors="0" timestamp="2026-11-09T15:26:56.734Z" hostname="runnervmwuk1x" time="0.894">
+  <properties/>
+  <testcase name="rootIsHiddenWithoutAnyPermission()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.367"/>
+  <testcase name="helpListsOnlyAllowedCommands()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.097"/>
+  <testcase name="infoSaysWhatThePluginDoes()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.112">
+    <failure message="org.opentest4j.AssertionFailedError: [Radial » Radial: a menu of icons around other players, only visible to you.,   • Sneak and right-click a player, look at an icon and left-click to choose it., Radial » Something went wrong. Please tell an admin.] ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: [Radial » Radial: a menu of icons around other players, only visible to you.,   • Sneak and right-click a player, look at an icon and left-click to choose it., Radial » Something went wrong. Please tell an admin.] ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at de.drhadrian.oRadial.command.CommandTreeTest.infoSaysWhatThePluginDoes(CommandTreeTest.java:128)
+</failure>
+  </testcase>
+  <testcase name="rootWithoutHelpPermissionSaysNoPermission()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.088"/>
+  <testcase name="consoleMayUseEverything()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.089"/>
+  <testcase name="playersOnlySeeTheSubcommandsTheyMayUse()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.048"/>
+  <testcase name="reloadReplies()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.086"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

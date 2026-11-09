@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="de.drhadrian.oRadial.menu.MenuServiceTest" tests="24" skipped="0" failures="0" errors="0" timestamp="2026-11-09T15:26:58.534Z" hostname="runnervmwuk1x" time="1.026">
+  <properties/>
+  <testcase name="closesWhenTheTargetWalksAwayOrLeaves()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.036"/>
+  <testcase name="notFromTooFarAway()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.031"/>
+  <testcase name="commandEntriesRunAsTheViewer()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.093"/>
+  <testcase name="clickingNothingCloses()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.054"/>
+  <testcase name="labelsFollowTheViewersLanguage()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.031"/>
+  <testcase name="closesWhenItsEntitiesAreInAnotherRegion()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.028"/>
+  <testcase name="sneakRightClickOpensTheMenuAroundTheTarget()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.033"/>
+  <testcase name="withoutSneakingOrPermissionNothingHappens()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.036"/>
+  <testcase name="theClickThatOpenedTheMenuDoesntChoose()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.037"/>
+  <testcase name="aRingThatCantBeShownIsReported()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.03"/>
+  <testcase name="theTargetIsNeverHurtByTheViewer()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.037"/>
+  <testcase name="entriesWithAPermissionAreOnlyShownToThoseWhoHaveIt()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.052"/>
+  <testcase name="closesAfterTheTimeout()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.07"/>
+  <testcase name="closesWhenTheViewerLeaves()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.03"/>
+  <testcase name="closesWhenTheViewerWalksAway()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.033"/>
+  <testcase name="npcsAndThePlayerThemselvesGetNoMenu()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.027"/>
+  <testcase name="clickingCopiesTheName()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.027"/>
+  <testcase name="sneakCanBeSwitchedOff()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.041"/>
+  <testcase name="clickingSuggestsTheMessage()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.026"/>
+  <testcase name="aPermissionLostWhileOpenIsCheckedOnTheClick()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.058"/>
+  <testcase name="reloadAndDisableCloseEveryMenu()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.051"/>
+  <testcase name="lookingAtAnEntryHighlightsIt()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.032"/>
+  <testcase name="rightClickingAgainChoosesInsteadOfReopening()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.051"/>
+  <testcase name="anEmptyMenuSaysSo()" classname="de.drhadrian.oRadial.menu.MenuServiceTest" time="0.054"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
