@@ -1,0 +1,12 @@
+# Changelog
+
+## 1.0.0 (unreleased)
+
+Supported: Paper and Folia 26.3, Java 25.
+
+### Added
+- Player menu: sneak and right-click a player to open a ring of up to 8 icons only you can see. Look at an icon and left-click to choose it.
+- Built-in entries: Message (suggests `/msg <player> `), Copy name, Stats (opens the oStats profile when oStats is installed).
+- Own entries in `config.yml` with the actions `command`, `suggest` and `copy`, optional `permission` and `requires-plugin`.
+- `/radial help`, `info`, `version`, `reload`, `status`.
+- English and German messages.
