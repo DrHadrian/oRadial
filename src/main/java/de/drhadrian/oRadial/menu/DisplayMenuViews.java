@@ -67,10 +67,11 @@ public final class DisplayMenuViews implements MenuViews {
     private static final float SPACE_WIDTH = 5 / 40f;
     private static final float SPACE_HEIGHT = 10 / 40f;
     /**
-     * The background of a text display is not drawn centred on it: in game it sits about this share
-     * of its width to the right (measured on a screenshot), so panels move back by that much.
+     * The background of a text display is not drawn centred on it: the client draws it from the
+     * text's left edge to one pixel past its right edge, so for one space (4 px) it spans -2..+3 px,
+     * half a pixel right of centre, which is a tenth of its 5 px width. Panels move back by that much.
      */
-    private static final float PANEL_SHIFT = 0.08f;
+    private static final float PANEL_SHIFT = 0.1f;
     /** How far behind its icon (seen from the viewer) the panel and the frame float. */
     private static final double PANEL_DEPTH = 0.03;
     private static final double FRAME_DEPTH = 0.05;

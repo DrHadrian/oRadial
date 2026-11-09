@@ -130,4 +130,19 @@ class RadialLayoutTest {
         final Vec3 pastLabel = ring.slots().get(0).plus(ring.right().times(1.5));
         assertEquals(-1, RadialLayout.hovered(EYE, pastLabel.minus(EYE).normalized(Vec3.UP), targets, 0.35));
     }
+
+    /** Panel and frame float at different depths: on screen they must stay centred on each other (no parallax). */
+    @Test
+    void layersBehindASlotStayOnTheViewersLineOfSight() {
+        final Vec3 eye = new Vec3(0.4, 1.9, 3.0);
+        final RadialLayout.Ring ring = RadialLayout.around(CHEST, eye, 2, 1.0);
+        for (int i = 0; i < 2; i++) {
+            final Vec3 toSlot = ring.slots().get(i).minus(eye).normalized(Vec3.UP);
+            for (final double depth : new double[]{0.03, 0.05}) {
+                final Vec3 toLayer = ring.behind(i, depth).minus(eye).normalized(Vec3.UP);
+                assertEquals(1.0, toSlot.dot(toLayer), 1.0E-12, "same direction from the eyes, entry " + i);
+                assertEquals(ring.slots().get(i).distance(eye) + depth, ring.behind(i, depth).distance(eye), 1.0E-9);
+            }
+        }
+    }
 }

@@ -33,8 +33,9 @@ public final class RadialLayout {
      * @param slots     one position per entry
      * @param angles    each entry's angle on the ring (radians, 0 = right, counter-clockwise as seen by the viewer)
      * @param radius    the ring's radius
+     * @param eye       the viewer's eyes when the menu opened
      */
-    public record Ring(Vec3 center, Vec3 right, Vec3 toViewer, List<Vec3> slots, List<Double> angles, double radius) {
+    public record Ring(Vec3 center, Vec3 right, Vec3 toViewer, List<Vec3> slots, List<Double> angles, double radius, Vec3 eye) {
 
         public Ring {
             slots = List.copyOf(slots);
@@ -53,9 +54,14 @@ public final class RadialLayout {
             return Math.sin(this.angles.get(slot)) > 0 ? LabelSide.ABOVE : LabelSide.BELOW;
         }
 
-        /** Slightly behind a slot (seen from the viewer), for the panel behind an icon. */
+        /**
+         * Slightly behind a slot, straight along the viewer's line of sight to it: layers at different
+         * depths (panel, frame) then stay exactly centred on each other on screen. Pushed back along
+         * any other direction, an entry seen at an angle would show them shifted (parallax).
+         */
         public Vec3 behind(final int slot, final double depth) {
-            return this.slots.get(slot).minus(this.toViewer.times(depth));
+            final Vec3 at = this.slots.get(slot);
+            return at.plus(at.minus(this.eye).normalized(this.toViewer.times(-1)).times(depth));
         }
     }
 
@@ -82,7 +88,7 @@ public final class RadialLayout {
             angles.add(angle);
             slots.add(center.plus(right.times(Math.cos(angle) * radius)).plus(Vec3.UP.times(Math.sin(angle) * radius)));
         }
-        return new Ring(center, right, toViewer, slots, angles, radius);
+        return new Ring(center, right, toViewer, slots, angles, radius, viewerEye);
     }
 
     /** The part of an entry that selects it when looked at: from its icon to the end of its label. */
