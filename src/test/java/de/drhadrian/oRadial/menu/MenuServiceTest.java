@@ -116,6 +116,8 @@ class MenuServiceTest extends PluginTestBase {
         assertEquals("Message", plain(shown.labels.get(0)));
         assertEquals("Copy name", plain(shown.labels.get(1)));
         assertTrue(shown.ring.center().z() > 0.5, "in front of the target, towards the viewer");
+        this.ticks(MenuService.APPEAR_AT - 1);
+        assertFalse(shown.appeared, "the client must see the collapsed state first");
         this.ticks(1);
         assertTrue(shown.appeared);
     }
@@ -179,6 +181,8 @@ class MenuServiceTest extends PluginTestBase {
     void lookingAtAnEntryHighlightsIt() {
         this.openMenu();
         this.lookAt(1);
+        this.ticks(MenuService.APPEAR_AT - 1);
+        assertEquals(-1, this.menus().hovered(this.viewer.getUniqueId()), "nothing to select before the entries are out");
         this.ticks(1);
         assertEquals(1, this.menus().hovered(this.viewer.getUniqueId()));
         assertEquals(1, this.views().last().highlighted);

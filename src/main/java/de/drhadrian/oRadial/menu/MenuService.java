@@ -42,6 +42,12 @@ public final class MenuService {
 
     /** Clicks this soon after opening belong to the click that opened the menu and are ignored. */
     static final int CLICK_GRACE_TICKS = 4;
+    /**
+     * The opening animation starts this many ticks after the entities spawned. The client only
+     * animates from a state it has seen: if the spawn and the first change reach it together (more
+     * likely when menus open back to back), it would jump straight to the end.
+     */
+    static final int APPEAR_AT = 3;
     /** The action bar fades after about three seconds; it is sent again before that. */
     private static final int ACTION_BAR_TICKS = 40;
     /** How far the target may walk away from where it stood before the menu closes (blocks). */
@@ -213,8 +219,12 @@ public final class MenuService {
                 this.close(viewer, session, reason);
                 return;
             }
-            if (session.age == 1) {
+            if (session.age == APPEAR_AT) {
                 session.view.appear();
+            }
+            if (session.age < APPEAR_AT) {
+                this.schedule(viewer, session); // nothing to select before the entries are out
+                return;
             }
             final Location eye = viewer.getEyeLocation();
             final org.bukkit.util.Vector look = eye.getDirection();
