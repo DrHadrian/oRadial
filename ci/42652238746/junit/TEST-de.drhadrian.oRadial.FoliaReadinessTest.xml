@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="de.drhadrian.oRadial.FoliaReadinessTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-09T16:11:57.983Z" hostname="runnervmwuk1x" time="0.137">
+  <properties/>
+  <testcase name="theSourcesAreThere()" classname="de.drhadrian.oRadial.FoliaReadinessTest" time="0.021"/>
+  <testcase name="playerActionsRunOnThePlayersThread()" classname="de.drhadrian.oRadial.FoliaReadinessTest" time="0.053"/>
+  <testcase name="theClassicSchedulerIsNeverUsed()" classname="de.drhadrian.oRadial.FoliaReadinessTest" time="0.034"/>
+  <testcase name="teleportsAreAsync()" classname="de.drhadrian.oRadial.FoliaReadinessTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
