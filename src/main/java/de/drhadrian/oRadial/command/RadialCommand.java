@@ -149,7 +149,9 @@ public final class RadialCommand {
         return Command.SINGLE_SUCCESS;
     }
 
+    /** The authors from plugin.yml; empty when the metadata has none (e.g. a test server's generated plugin.yml). */
     private String authors() {
-        return String.join(", ", this.plugin.getPluginMeta().getAuthors());
+        final List<String> authors = this.plugin.getPluginMeta().getAuthors();
+        return authors == null ? "" : String.join(", ", authors);
     }
 }
