@@ -46,6 +46,11 @@ public final class MenuService {
     private static final int ACTION_BAR_TICKS = 40;
     /** How far the target may walk away from where it stood before the menu closes (blocks). */
     private static final double TARGET_MOVE = 1.5;
+    /** At this distance (eyes to ring) the menu has its configured size; nearer or further it scales along. */
+    static final double REFERENCE_DISTANCE = 2.5;
+    /** The size factor stays within these limits, so a menu right in your face or far away stays usable. */
+    static final double MIN_SCALE = 0.7;
+    static final double MAX_SCALE = 1.6;
 
     /** Why a menu closed (for tests and debugging). */
     public enum Reason { CHOSEN, CLICKED_NOTHING, TIMEOUT, TOO_FAR, TARGET_GONE, VIEWER_GONE, REPLACED, PLUGIN }
@@ -147,7 +152,10 @@ public final class MenuService {
         }
         this.close(viewer.getUniqueId(), Reason.REPLACED);
 
-        final RadialLayout.Ring ring = RadialLayout.around(chest, vec(eye), entries.size(), current.radius());
+        // The same size on screen at any distance, like a client-side menu.
+        final RadialLayout.Ring unscaled = RadialLayout.around(chest, vec(eye), entries.size(), current.radius());
+        final float scale = (float) scale(vec(eye).distance(unscaled.center()));
+        final RadialLayout.Ring ring = RadialLayout.around(chest, vec(eye), entries.size(), current.radius() * scale);
         final Locale locale = viewer.locale();
         final List<Component> labels = new ArrayList<>(entries.size());
         final List<String> icons = new ArrayList<>(entries.size());
@@ -155,21 +163,27 @@ public final class MenuService {
             labels.add(this.label(entry, locale));
             icons.add(entry.icon());
         }
-        final MenuView view = this.views.show(viewer, world, ring, labels, icons, current);
+        final MenuView view = this.views.show(viewer, world, ring, labels, icons, current, scale);
         if (view == null) {
             Texts.send(viewer, Msg.of("oradial.menu.unavailable"), Sounds.ERROR);
             return true;
         }
         final List<Double> reaches = new ArrayList<>(entries.size());
         for (int i = 0; i < entries.size(); i++) {
-            reaches.add(current.labels() ? (double) LabelMetrics.reach(ring.labelSide(i), labels.get(i), (float) current.iconSize()) : 0.0);
+            reaches.add(current.labels()
+                ? (double) LabelMetrics.reach(ring.labelSide(i), labels.get(i), (float) current.iconSize() * scale, scale) : 0.0);
         }
         final MenuSession session = new MenuSession(viewer.getUniqueId(), target.getUniqueId(), target.getName(), world.getUID(),
-            vec(targetAt), ring, RadialLayout.targets(ring, reaches), entries, labels, view);
+            vec(targetAt), ring, RadialLayout.targets(ring, reaches), current.hoverRadius() * scale, entries, labels, view);
         this.open.put(viewer.getUniqueId(), session);
         Threads.forPlayer(viewer, () -> viewer.playSound(Sounds.OPEN)); // already the viewer's thread: plays at once
         this.schedule(viewer, session);
         return true;
+    }
+
+    /** The menu's size factor for a viewer this far from the ring. */
+    static double scale(final double distance) {
+        return Math.max(MIN_SCALE, Math.min(MAX_SCALE, distance / REFERENCE_DISTANCE));
     }
 
     /** The label of an entry in the viewer's language: from config.yml, or the lang file for built-in entries. */
@@ -205,7 +219,7 @@ public final class MenuService {
             final Location eye = viewer.getEyeLocation();
             final org.bukkit.util.Vector look = eye.getDirection();
             final int now = RadialLayout.hovered(vec(eye), new Vec3(look.getX(), look.getY(), look.getZ()), session.targets,
-                this.settings.hoverRadius());
+                session.hoverRadius);
             if (now != session.hovered) {
                 session.view.hover(session.hovered, now);
                 session.hovered = now;
@@ -334,22 +348,45 @@ public final class MenuService {
         }
     }
 
+    /** On the viewer's thread: the menu closes with its animation (a chosen entry pulses), unless the viewer is gone. */
     private void close(final Player viewer, final MenuSession session, final Reason reason) {
-        this.forget(session);
+        final boolean animate = reason != Reason.VIEWER_GONE && reason != Reason.PLUGIN && viewer.isOnline() && this.ownedQuietly(session);
+        this.forget(session, animate ? (reason == Reason.CHOSEN ? session.hovered : -1) : null);
         viewer.sendActionBar(Component.empty());
     }
 
-    /** Removes the menu's entities and forgets it; safe from any thread, and twice. */
+    private boolean ownedQuietly(final MenuSession session) {
+        try {
+            return session.view.owned();
+        } catch (final RuntimeException e) {
+            return false;
+        }
+    }
+
+    /** Removes the menu's entities at once and forgets it; safe from any thread, and twice. */
     private void forget(final MenuSession session) {
+        this.forget(session, null);
+    }
+
+    /**
+     * Forgets the menu; its entities are removed at once, or (on the viewer's thread, {@code chosen}
+     * not null) after the closing animation, with entry {@code chosen} pulsing (-1: none).
+     */
+    private void forget(final MenuSession session, final @Nullable Integer chosen) {
         if (session.closed) {
             return;
         }
         session.closed = true;
         this.open.remove(session.viewer, session);
         try {
-            session.view.remove();
+            if (chosen == null) {
+                session.view.remove();
+            } else {
+                session.view.dismiss(chosen);
+            }
         } catch (final RuntimeException e) {
             this.logger.warn("Could not remove the menu entities of " + session.viewer + ": " + e);
+            session.view.remove();
         }
     }
 

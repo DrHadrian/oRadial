@@ -7,7 +7,8 @@ Radial menus around players for our vanilla-like SMP: sneak and right-click anot
 ## Overview
 
 - A ring of up to 8 entries floats between you and the player you clicked, facing you. Each entry is an item icon on a dark panel with its name beside it, on the outside of the ring so the player in the middle stays visible. The top stays free for their name tag.
-- The entry you look at grows, glows blue, and its name shows on your action bar. Left-click chooses it.
+- The entry you look at grows and gets a blue frame, its label turns into a blue chip, and its name shows on your action bar. Left-click chooses it.
+- It feels like a client-side menu: the entries fly out from the centre one after another, selection animates smoothly, a chosen entry pulses before the menu folds back in, and the ring keeps the same size on screen whether you open it from 2 or 5 blocks away.
 - Only you see your menu. Other players and the target see nothing.
 - Built-in entries: **Message** (a clickable `/msg <player> ` line), **Copy name** (a clickable line that copies the name), **Stats** (opens their oStats profile, shown only when oStats is installed and you may see other profiles).
 - Admins can add their own entries in `config.yml`: any icon, a command run as the player, text to put into the chat box, or text to copy.
@@ -24,7 +25,7 @@ Radial menus around players for our vanilla-like SMP: sneak and right-click anot
 ## How it works
 
 1. **Open:** sneak and right-click a player within 5 blocks (permission `oradial.command.player-menu`). NPCs, vanished players and you yourself don't open a menu.
-2. **Select:** look at an icon or its label. The icon grows and glows, its panel and label turn blue, and the action bar names it (`Copy name · left-click to choose`).
+2. **Select:** look at an icon or its label. The icon grows, its panel gets a blue frame, its label turns blue, and the action bar names it (`Copy name · left-click to choose`).
 3. **Choose:** left-click. A right-click on the player or a right-click with an item in your hand works too. Clicks in the first few ticks after opening are ignored, so the click that opened the menu never chooses something.
 4. **Close without choosing:** left-click while not looking at an icon, press the drop key, walk away, or wait (20 seconds by default).
 
@@ -155,7 +156,9 @@ First release. Nothing to migrate.
 
 **Build:** `./gradlew build` (Java 25). It runs the JUnit tests (MockBukkit) and builds `build/libs/oRadial-<version>.jar`. `./gradlew runServer` starts a local Paper 26.3 test server with the plugin. CI (GitHub Actions) builds every push and publishes the results to the `ci-results` branch.
 
-**How the menu is drawn:** per entry one `ItemDisplay` (the icon, billboard `CENTER`, GUI item transform, full brightness) and optionally two `TextDisplay`s (the panel, a scaled space with a background colour, and the label). All are spawned with `setVisibleByDefault(false)` and shown only to the viewer with `Player#showEntity`. They are not persistent (never saved with a chunk) and carry the PDC key `oradial:menu`. Selection is a ray from the viewer's eyes, checked every tick; the closest icon within `hover-radius` of the line wins. Highlighting uses interpolated transformations (3 ticks) and the glow outline in the palette's primary colour.
+**How the menu is drawn:** per entry one `ItemDisplay` (the icon, billboard `CENTER`, GUI item transform, full brightness) and, depending on the settings, three `TextDisplay`s: the panel and the selection frame (each a scaled space with a background colour) and the label (padded text on the same dark background). All are spawned with `setVisibleByDefault(false)` and shown only to the viewer with `Player#showEntity`. They are not persistent (never saved with a chunk) and carry the PDC key `oradial:menu`.
+
+Everything inside an entry is placed with display translations, which the client interpolates. That is what makes it feel client-side: entries fly out from the centre with one tick between them (interpolation delay), selection grows in 3 ticks, and closing pulls everything back in 4 ticks before the entities are removed. The whole menu is scaled by the distance from the viewer's eyes to the ring (1.0 at 2.5 blocks, between 0.7 and 1.6), so it looks the same size on screen. Selection is a ray from the viewer's eyes, checked every tick: each entry can be selected along its icon and its label, and the closest one within `hover-radius` (scaled too) wins.
 
 **Code:** `menu.RadialLayout` (pure maths: ring positions, hover), `menu.MenuService` (open, tick, choose, close), `menu.DisplayMenuViews` (the entities, behind the `MenuViews` interface so tests can record instead), `menu.MenuListener` (events), `config.PluginConfig` (validation).
 

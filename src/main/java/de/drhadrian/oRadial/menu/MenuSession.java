@@ -20,6 +20,8 @@ final class MenuSession {
     final RadialLayout.Ring ring;
     /** What selects each entry when looked at: its icon and label. */
     final List<RadialLayout.Target> targets;
+    /** How close the line of sight must pass a target (scaled with the menu). */
+    final double hoverRadius;
     final List<MenuEntry> entries;
     final List<Component> labels;
     final MenuView view;
@@ -32,7 +34,7 @@ final class MenuSession {
     volatile boolean closed;
 
     MenuSession(final UUID viewer, final UUID target, final String targetName, final UUID world, final Vec3 anchor,
-                final RadialLayout.Ring ring, final List<RadialLayout.Target> targets, final List<MenuEntry> entries,
+                final RadialLayout.Ring ring, final List<RadialLayout.Target> targets, final double hoverRadius, final List<MenuEntry> entries,
                 final List<Component> labels, final MenuView view) {
         this.viewer = viewer;
         this.target = target;
@@ -41,6 +43,7 @@ final class MenuSession {
         this.anchor = anchor;
         this.ring = ring;
         this.targets = List.copyOf(targets);
+        this.hoverRadius = hoverRadius;
         this.entries = List.copyOf(entries);
         this.labels = List.copyOf(labels);
         this.view = view;

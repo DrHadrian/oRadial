@@ -24,7 +24,10 @@ public final class FakeViews implements MenuViews {
         public boolean appeared;
         public int highlighted = -1;
         public int removed;
+        /** The entry dismissed as chosen (-1: closed without a choice), or -2 when removed without animation. */
+        public int dismissedWith = -2;
         public boolean owned = true;
+        public float scale;
 
         Shown(final Player viewer, final RadialLayout.Ring ring, final List<Component> labels, final List<String> icons) {
             this.viewer = viewer;
@@ -49,6 +52,12 @@ public final class FakeViews implements MenuViews {
         }
 
         @Override
+        public void dismiss(final int chosen) {
+            this.dismissedWith = chosen;
+            this.removed++;
+        }
+
+        @Override
         public void remove() {
             this.removed++;
         }
@@ -60,11 +69,12 @@ public final class FakeViews implements MenuViews {
 
     @Override
     public @Nullable MenuView show(final Player viewer, final World world, final RadialLayout.Ring ring, final List<Component> labels,
-                                   final List<String> icons, final MenuSettings settings) {
+                                   final List<String> icons, final MenuSettings settings, final float scale) {
         if (!this.available) {
             return null;
         }
         final Shown view = new Shown(viewer, ring, labels, icons);
+        view.scale = scale;
         this.shown.add(view);
         return view;
     }

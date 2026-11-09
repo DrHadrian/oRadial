@@ -195,6 +195,7 @@ class MenuServiceTest extends PluginTestBase {
         this.leftClick(this.viewer);
         assertFalse(this.menus().isOpen(this.viewer.getUniqueId()));
         assertEquals(1, this.views().last().removed);
+        assertEquals(1, this.views().last().dismissedWith, "closes with the chosen entry pulsing");
         assertEquals("Radial » Click to copy: Target", plain(this.viewer.nextComponentMessage()));
     }
 
@@ -320,6 +321,7 @@ class MenuServiceTest extends PluginTestBase {
         this.ticks(2);
         assertFalse(this.menus().isOpen(this.viewer.getUniqueId()));
         assertEquals(1, this.views().last().removed, "removed exactly once");
+        assertEquals(-2, this.views().last().dismissedWith, "no animation for a viewer who left");
     }
 
     @Test
@@ -354,6 +356,31 @@ class MenuServiceTest extends PluginTestBase {
         this.server.getPluginManager().callEvent(whileOpen);
         assertTrue(whileOpen.isCancelled());
         assertTrue(this.menus().isOpen(this.viewer.getUniqueId()), "only the \"interact at\" event chooses");
+    }
+
+    @Test
+    void theMenuKeepsItsSizeOnScreenAtAnyDistance() {
+        this.viewer.setLocation(new Location(this.world, 0.5, 64, 2.5, 180, 0));
+        this.openMenu();
+        final FakeViews.Shown near = this.views().last();
+        this.menus().close(this.viewer.getUniqueId(), MenuService.Reason.CLICKED_NOTHING);
+        this.viewer.setLocation(new Location(this.world, 0.5, 64, 5.0, 180, 0));
+        this.openMenu();
+        final FakeViews.Shown far = this.views().last();
+        assertTrue(far.scale > near.scale, near.scale + " vs " + far.scale);
+        assertTrue(far.ring.radius() > near.ring.radius());
+        assertEquals(MenuService.MIN_SCALE, MenuService.scale(0.1), 1.0E-9);
+        assertEquals(MenuService.MAX_SCALE, MenuService.scale(100), 1.0E-9);
+        assertEquals(1.0, MenuService.scale(MenuService.REFERENCE_DISTANCE), 1.0E-9);
+    }
+
+    @Test
+    void closingWithoutAChoiceAnimatesWithoutAPulse() {
+        this.openMenu();
+        this.lookAt(-1);
+        this.ticks(MenuService.CLICK_GRACE_TICKS);
+        this.leftClick(this.viewer);
+        assertEquals(-1, this.views().last().dismissedWith);
     }
 
     @Test

@@ -10,3 +10,4 @@ Supported: Paper and Folia 26.3, Java 25.
 - Own entries in `config.yml` with the actions `command`, `suggest` and `copy`, optional `permission` and `requires-plugin`.
 - `/radial help`, `info`, `version`, `reload`, `status`.
 - English and German messages.
+- Client-mod feel: entries fly out one after another, smooth selection with a blue frame and label chip, a pulse on the chosen entry, closing animation, constant size on screen at any distance; labels are selectable too.
