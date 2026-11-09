@@ -171,10 +171,16 @@ public final class DisplayMenuViews implements MenuViews {
         return new Transformation(new Vector3f(0, -down, 0), new AxisAngle4f(), new Vector3f(size, size, size), new AxisAngle4f());
     }
 
+    /**
+     * The background of a text display is not drawn centred on it: in game it sits about this share
+     * of its width to the right (measured on a screenshot), so the panel moves back by that much.
+     */
+    private static final float PANEL_SHIFT = 0.08f;
+
     /** A square panel of {@code size} blocks from the background of one space, centred on its position. */
     private static Transformation panelScale(final float size, final float grow) {
         final float side = size * grow;
-        return new Transformation(new Vector3f(0, -side / 2, 0), new AxisAngle4f(),
+        return new Transformation(new Vector3f(-side * PANEL_SHIFT, -side / 2, 0), new AxisAngle4f(),
             new Vector3f(side / SPACE_WIDTH, side / SPACE_HEIGHT, 1), new AxisAngle4f());
     }
 
