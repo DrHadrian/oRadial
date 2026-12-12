@@ -46,9 +46,12 @@ check "help lists commands" 'Radial » Commands'
 check "version output" 'Radial » oRadial [^ ]*[0-9][^ ]* on .* by '
 check "status header" 'Radial » Status'
 check "status summary" 'OK: [0-9]+ · Warnings: [0-9]+ · Failed: 0'
-check "reload ok" 'Configuration and language files reloaded'
-if grep -Eq 'Failed: [1-9]' "$LOG"; then
-  echo "::error title=smoke FAILED::a status check failed"; fail=1
+# A warning (e.g. a default setting the plugin points out) makes reload answer "Reloaded with N problems": fine here,
+# failed checks are caught below.
+check "reload answered" 'Configuration and language files reloaded|Reloaded with [0-9]+ problems'
+check "reload checks ran" 'Reload checks: [0-9]+ OK'
+if grep -Eq 'Failed: [1-9]|(Startup|Reload) checks: .* [1-9][0-9]* failed' "$LOG"; then
+  echo "::error title=smoke FAILED::a startup, reload or status check failed"; fail=1
 fi
 if grep -q 'Error occurred while enabling oRadial' "$LOG"; then
   echo "::error title=smoke FAILED::oRadial failed to enable"; fail=1
