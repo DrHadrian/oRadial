@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="de.drhadrian.oRadial.command.CommandTreeTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-12T13:26:02.904Z" hostname="runnervm5g69j" time="0.778">
+  <properties/>
+  <testcase name="rootIsHiddenWithoutAnyPermission()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.338"/>
+  <testcase name="helpListsOnlyAllowedCommands()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.1"/>
+  <testcase name="infoSaysWhatThePluginDoes()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.071"/>
+  <testcase name="rootWithoutHelpPermissionSaysNoPermission()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.071"/>
+  <testcase name="consoleMayUseEverything()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.07"/>
+  <testcase name="playersOnlySeeTheSubcommandsTheyMayUse()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.047"/>
+  <testcase name="reloadReplies()" classname="de.drhadrian.oRadial.command.CommandTreeTest" time="0.073"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
