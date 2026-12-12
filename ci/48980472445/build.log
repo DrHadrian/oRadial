@@ -1,0 +1,284 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.8.0-bin.zip
+..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%...............90%..............100%
+
+Welcome to Gradle 9.8.0!
+
+Here are the highlights of this release:
+ - Java 27 support
+ - Maven mirror settings reuse
+ - Linked problem locations in build output
+
+For more details see https://docs.gradle.org/9.8.0/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: build
+> Task :processResources
+> Task :processTestResources NO-SOURCE
+> Task :compileJava
+> Task :classes
+> Task :jar
+> Task :assemble
+> Task :compileTestJava
+> Task :testClasses
+
+> Task :test
+
+FoliaReadinessTest > theSourcesAreThere() PASSED
+
+FoliaReadinessTest > playerActionsRunOnThePlayersThread() PASSED
+
+FoliaReadinessTest > theClassicSchedulerIsNeverUsed() PASSED
+
+FoliaReadinessTest > teleportsAreAsync() PASSED
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by net.bytebuddy.dynamic.loading.ClassInjector$UsingUnsafe$Dispatcher$CreationAction (file:/home/runner/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy/1.18.11/8fcc3779ff85fae5164cd1b977798ca1af388e06/byte-buddy-1.18.11.jar)
+WARNING: Please consider reporting this to the maintainers of class net.bytebuddy.dynamic.loading.ClassInjector$UsingUnsafe$Dispatcher$CreationAction
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+
+> Task :test
+
+ThreadsTest > anEntityTaskRunsAtOnceOnTheThreadThatOwnsTheEntity() PASSED
+
+ThreadsTest > aBlockTaskRunsAtOnceOnTheThreadThatOwnsTheBlock() PASSED
+
+ThreadsTest > aBlockTaskFromAnotherThreadWaitsForThatRegionsTick() PASSED
+
+CommandTreeTest > rootIsHiddenWithoutAnyPermission() PASSED
+
+CommandTreeTest > helpListsOnlyAllowedCommands() PASSED
+
+CommandTreeTest > infoSaysWhatThePluginDoes() PASSED
+
+CommandTreeTest > rootWithoutHelpPermissionSaysNoPermission() PASSED
+
+CommandTreeTest > consoleMayUseEverything() PASSED
+
+CommandTreeTest > playersOnlySeeTheSubcommandsTheyMayUse() PASSED
+
+CommandTreeTest > reloadReplies() PASSED
+
+DescriptorTest > noCommandsSectionInPluginYml() PASSED
+
+DescriptorTest > wildcardsHoldExactlyTheirNodes() PASSED
+
+DescriptorTest > noPluginDependencies() PASSED
+
+DescriptorTest > everyConstantIsDeclaredAndEveryDeclaredNodeIsAConstantOrWildcard() PASSED
+
+DescriptorTest > everythingDefaultsToFalseAndHasADescription() PASSED
+
+DescriptorTest > declaresFoliaSupport() PASSED
+
+DescriptorTest > allListsEveryConcreteNodeAndFollowsTheScheme() PASSED
+
+DescriptorTest > flagsAreInNoWildcard() PASSED
+
+SafeCommandTest > syntaxErrorsAreNotSwallowed() PASSED
+
+SafeCommandTest > normalResultsPassThrough() PASSED
+
+SafeCommandTest > runtimeExceptionsAreHandledAndReturnZero() PASSED
+
+ConfigDefaultsTest > bundledConfigLoadsWithoutWarnings() PASSED
+
+ConfigDefaultsTest > customEntriesNeedALabelAndValidSettings() PASSED
+
+ConfigDefaultsTest > bundledConfigIsAtTheCurrentVersion() PASSED
+
+ConfigDefaultsTest > anUnknownIconFallsBackToPaper() PASSED
+
+ConfigDefaultsTest > invalidValuesFallBackToTheDefaultWithAWarning() PASSED
+
+ConfigDefaultsTest > aBrokenPermissionLeavesTheEntryOut() PASSED
+
+ConfigDefaultsTest > atMostEightEntries() PASSED
+
+ConfigDefaultsTest > unknownEntrySettingsAreReported() PASSED
+
+ConfigDefaultsTest > thePluginStartsWithoutConfigProblems() PASSED
+
+ConfigDefaultsTest > defaultsAreTheDocumentedOnes() PASSED
+
+ConfigDefaultsTest > freshCopyNeedsNoUpdate(Path) PASSED
+
+ConfigFileTest > removedEntriesStayRemovedAndOwnEntriesAreNoTypos() PASSED
+
+ConfigFileTest > newerFileIsReadButReported() PASSED
+
+ConfigFileTest > missingFileIsCreatedFromTheBundledOne() PASSED
+
+ConfigFileTest > unreadableFileIsNeverOverwritten() PASSED
+
+ConfigFileTest > setKeepsComments() PASSED
+
+ConfigFileTest > missingSettingsAreAddedWithTheirCommentAndValuesStay() PASSED
+
+ConfigFileTest > unknownSettingsAreReportedButKept() PASSED
+
+ConfigFileTest > fileWithoutVersionIsBackedUpAndStamped() PASSED
+
+ConfigFileTest > invalidVersionIsReportedAndNotMigrated() PASSED
+
+HealthCheckRunnerTest > fastRunSkipsSlowChecksAndKeepsTheOrder() PASSED
+
+HealthCheckRunnerTest > blockingChecksRunOnTheAsyncExecutor() PASSED
+
+HealthCheckRunnerTest > exceptionsAndMissingResultsCountAsFailures() PASSED
+
+HealthCheckRunnerTest > consoleSummary() PASSED
+
+HealthCheckRunnerTest > resultFactories() PASSED
+
+HealthChecksTest > aMenuWithoutEntriesIsAWarning() PASSED
+
+HealthChecksTest > startupChecksFindNoProblems() PASSED
+
+HealthChecksTest > entriesForAMissingPluginAreNamedButNoProblem() PASSED
+
+HealthChecksTest > withoutPluginEntriesThereAreNoDependencies() PASSED
+
+HealthChecksTest > menuShowsItsEntriesAndOpenMenus() PASSED
+
+LabelOffsetTest > theLabelReachesFurtherThanTheIcon() PASSED
+
+LabelOffsetTest > bottomLabelsHangBelowTheIcon() PASSED
+
+LabelOffsetTest > everythingGrowsWithTheMenusScale() PASSED
+
+LabelOffsetTest > sideLabelsStartPastTheIconAndLongerOnesMoveFurther() PASSED
+
+LabelOffsetTest > narrowLettersAreNarrower() PASSED
+
+MenuServiceTest > closesWhenTheTargetWalksAwayOrLeaves() PASSED
+
+MenuServiceTest > notFromTooFarAway() PASSED
+
+MenuServiceTest > commandEntriesRunAsTheViewer() PASSED
+
+MenuServiceTest > clickingNothingCloses() PASSED
+
+MenuServiceTest > labelsFollowTheViewersLanguage() PASSED
+
+MenuServiceTest > closesWhenItsEntitiesAreInAnotherRegion() PASSED
+
+MenuServiceTest > sneakRightClickOpensTheMenuAroundTheTarget() PASSED
+
+MenuServiceTest > withoutSneakingOrPermissionNothingHappens() PASSED
+
+MenuServiceTest > theClickThatOpenedTheMenuDoesntChoose() PASSED
+
+MenuServiceTest > theMenuKeepsItsSizeOnScreenAtAnyDistance() PASSED
+
+MenuServiceTest > closingWithoutAChoiceAnimatesWithoutAPulse() PASSED
+
+MenuServiceTest > aRingThatCantBeShownIsReported() PASSED
+
+MenuServiceTest > theTargetIsNeverHurtByTheViewer() PASSED
+
+MenuServiceTest > entriesWithAPermissionAreOnlyShownToThoseWhoHaveIt() PASSED
+
+MenuServiceTest > closesAfterTheTimeout() PASSED
+
+MenuServiceTest > thePlainInteractEventDoesNothingByItself() PASSED
+
+MenuServiceTest > closesWhenTheViewerLeaves() PASSED
+
+MenuServiceTest > closesWhenTheViewerWalksAway() PASSED
+
+MenuServiceTest > npcsAndThePlayerThemselvesGetNoMenu() PASSED
+
+MenuServiceTest > clickingCopiesTheName() PASSED
+
+MenuServiceTest > sneakCanBeSwitchedOff() PASSED
+
+MenuServiceTest > clickingSuggestsTheMessage() PASSED
+
+MenuServiceTest > aPermissionLostWhileOpenIsCheckedOnTheClick() PASSED
+
+MenuServiceTest > reloadAndDisableCloseEveryMenu() PASSED
+
+MenuServiceTest > lookingAtAnEntryHighlightsIt() PASSED
+
+MenuServiceTest > rightClickingAgainChoosesInsteadOfReopening() PASSED
+
+MenuServiceTest > anEmptyMenuSaysSo() PASSED
+
+RadialLayoutTest > lookingAtALabelSelectsItsEntry() PASSED
+
+RadialLayoutTest > aViewerRightAboveTheTargetStillGetsARing() PASSED
+
+RadialLayoutTest > theViewersRightIsOnTheirRight() PASSED
+
+RadialLayoutTest > theClosestOfTwoCandidatesWins() PASSED
+
+RadialLayoutTest > labelsGoOnTheOutsideOfTheRing() PASSED
+
+RadialLayoutTest > theTopStaysFreeForTheNameTag() PASSED
+
+RadialLayoutTest > theEntryLookedAtIsHovered() PASSED
+
+RadialLayoutTest > layersBehindASlotStayOnTheViewersLineOfSight() PASSED
+
+RadialLayoutTest > lookingBetweenOrAwayHoversNothing() PASSED
+
+RadialLayoutTest > theRingFloatsInFrontOfTheTargetFacingTheViewer() PASSED
+
+RadialLayoutTest > atLeastOneEntry() PASSED
+
+RadialLayoutTest > everySlotIsOnTheRadius() PASSED
+
+RadialLayoutTest > entriesGoClockwiseFromHalfAStepRightOfTheTop() PASSED
+
+RadialLayoutTest > twoEntriesSitLeftAndRight() PASSED
+
+TemplateTest > actionsAreParsedByTheirConfigName() PASSED
+
+TemplateTest > labelsFallBackFromRegionToLanguageToEnglish() PASSED
+
+TemplateTest > commandsLoseTheirSlash() PASSED
+
+TemplateTest > fillsNameAndUuid() PASSED
+
+TemplateTest > onlyRealPlayerNamesAreFilledIn() PASSED
+
+LangFilesTest > everyKeyUsedInCodeExists() PASSED
+
+LangFilesTest > germanUsesTheSameArgumentsAsEnglish() PASSED
+
+LangFilesTest > allLanguagesHaveTheSameKeysAsEnglish() PASSED
+
+LangFilesTest > everyValueIsValidMiniMessageText() PASSED
+
+LangFilesTest > onlyPaletteColoursAndAllowedSymbols() PASSED
+
+LangTest > argumentsAreInserted() PASSED
+
+LangTest > messagesRenderInTheClientLanguageWithThePrefix() PASSED
+
+LangTest > extraLanguageFilesAreLoadedAndCompleted() PASSED
+
+LangTest > unknownTagsFallBackToTheBundledValue() PASSED
+
+LangTest > missingKeysAreAddedToTheAdminFileKeepingEditedValues() PASSED
+
+LangTest > reloadReplacesTheStoreAndDisableRemovesIt() PASSED
+
+LangTest > unreadableFileIsReportedAndNeverOverwritten() PASSED
+
+LangTest > valuesThatAreNotTextFallBack() PASSED
+
+LangTest > bundledFilesLoadWithoutProblems() PASSED
+
+LangTest > prefixUsesThePaletteAndTheConfiguredName() PASSED
+
+SoundsTest > everyConstantIsListedAndValid() PASSED
+
+> Task :check
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797082517784.json
+
+BUILD SUCCESSFUL in 1m 10s
+5 actionable tasks: 5 executed
+Configuration cache entry stored.

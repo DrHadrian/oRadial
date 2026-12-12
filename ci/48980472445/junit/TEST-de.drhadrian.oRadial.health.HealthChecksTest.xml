@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="de.drhadrian.oRadial.health.HealthChecksTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-12T13:36:12.101Z" hostname="runnervm5g69j" time="0.25">
+  <properties/>
+  <testcase name="aMenuWithoutEntriesIsAWarning()" classname="de.drhadrian.oRadial.health.HealthChecksTest" time="0.065"/>
+  <testcase name="startupChecksFindNoProblems()" classname="de.drhadrian.oRadial.health.HealthChecksTest" time="0.053"/>
+  <testcase name="entriesForAMissingPluginAreNamedButNoProblem()" classname="de.drhadrian.oRadial.health.HealthChecksTest" time="0.029"/>
+  <testcase name="withoutPluginEntriesThereAreNoDependencies()" classname="de.drhadrian.oRadial.health.HealthChecksTest" time="0.056"/>
+  <testcase name="menuShowsItsEntriesAndOpenMenus()" classname="de.drhadrian.oRadial.health.HealthChecksTest" time="0.037"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
