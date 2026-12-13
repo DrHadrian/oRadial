@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="de.drhadrian.oRadial.text.LangFilesTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-13T19:42:40.792Z" hostname="runnervm5g69j" time="0.06">
+  <properties/>
+  <testcase name="everyKeyUsedInCodeExists()" classname="de.drhadrian.oRadial.text.LangFilesTest" time="0.008"/>
+  <testcase name="germanUsesTheSameArgumentsAsEnglish()" classname="de.drhadrian.oRadial.text.LangFilesTest" time="0.002"/>
+  <testcase name="allLanguagesHaveTheSameKeysAsEnglish()" classname="de.drhadrian.oRadial.text.LangFilesTest" time="0.017"/>
+  <testcase name="everyValueIsValidMiniMessageText()" classname="de.drhadrian.oRadial.text.LangFilesTest" time="0.016"/>
+  <testcase name="onlyPaletteColoursAndAllowedSymbols()" classname="de.drhadrian.oRadial.text.LangFilesTest" time="0.014"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
