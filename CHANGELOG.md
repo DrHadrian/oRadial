@@ -10,6 +10,7 @@ Supported: Paper and Folia 26.3, Java 25.
 - Own entries in `config.yml` with the actions `command`, `suggest` and `copy`, optional `permission` and `requires-plugin`.
 - `/radial help`, `info`, `version`, `reload`, `status`.
 - English and German messages. Dimension names stay English for German players too ("Overworld", "The End"), as in every o-plugin.
+- Shared `Lang`: the lists the status checks read (problems, languages) are volatile, so `/radial status` reads them safely on any thread (Folia).
 - Client-mod feel: entries fly out one after another, smooth selection with a blue frame and label chip, a pulse on the chosen entry, closing animation, constant size on screen at any distance; labels are selectable too.
 - New shared sound `Sounds.HOVER` (a very quiet click when the selection moves onto an entry), switchable with `menu.hover-sound`.
 - CI boots a real Paper and a real Folia server with the plugin and runs `/radial` commands from the console; `./gradlew runFolia` starts a local Folia test server.
