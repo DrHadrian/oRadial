@@ -172,6 +172,6 @@ Everything inside an entry is placed with display translations, which the client
 | Settings (`MenuSettings`) | A `volatile` snapshot, replaced as a whole on reload (global thread). |
 | Commands, reload, status | Global thread. |
 
-On Folia, the ring must lie in the viewer's region. A target in another region (it walked off) closes the menu, and entities are removed through `Threads.onEntity`, so removal works from any thread. On shutdown, menu entities that can't be removed any more vanish anyway because they are not persistent.
+On Folia, the ring must lie in the viewer's region. A target in another region (it walked off) closes the menu, and entities are removed through `Threads.onEntity`, so removal works from any thread. While the server stops, open menus are only forgotten, not removed: Folia can't remove entities from its shutdown thread, and menu entities vanish anyway because they are not persistent.
 
 **Logging:** oRadial changes no blocks and moves no items, so it logs nothing (the `o-plugin-logging` rules don't apply). Commands run by entries are logged by the plugins that own them.

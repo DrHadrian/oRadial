@@ -26,6 +26,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.BooleanSupplier;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
@@ -68,6 +69,9 @@ public final class MenuService {
     private final Predicate<String> pluginEnabled;
     private final Map<UUID, MenuSession> open = new ConcurrentHashMap<>();
     private volatile MenuSettings settings;
+
+    /** Whether the server is shutting down (replaced in tests). */
+    private volatile BooleanSupplier stopping = MenuService::serverStopping;
 
     public MenuService(final Threads threads, final MenuViews views, final Logger logger, final Supplier<MiniMessage> miniMessage,
                        final Predicate<String> pluginEnabled, final MenuSettings settings) {
@@ -350,8 +354,33 @@ public final class MenuService {
         }
     }
 
-    /** Closes every menu (reload, disable). Safe from any thread. */
+    /** True while the server shuts down; false where the server can't tell (test servers). */
+    static boolean serverStopping() {
+        try {
+            return Bukkit.isStopping();
+        } catch (final RuntimeException e) {
+            return false;
+        }
+    }
+
+    /** For tests: what tells whether the server is shutting down. */
+    void stoppingCheck(final BooleanSupplier check) {
+        this.stopping = check;
+    }
+
+    /**
+     * Closes every menu (reload, disable). Safe from any thread. While the server stops, the menus are
+     * only forgotten: their entities are never saved, so they vanish with the shutdown, and Folia can't
+     * remove entities from its shutdown thread (it throws there).
+     */
     public void closeAll() {
+        if (this.stopping.getAsBoolean()) {
+            for (final MenuSession session : List.copyOf(this.open.values())) {
+                session.closed = true;
+                this.open.remove(session.viewer, session);
+            }
+            return;
+        }
         for (final MenuSession session : List.copyOf(this.open.values())) {
             this.forget(session);
             final Player player = Bukkit.getPlayer(session.viewer);
@@ -399,7 +428,13 @@ public final class MenuService {
             }
         } catch (final RuntimeException e) {
             this.logger.warn("Could not remove the menu entities of " + session.viewer + ": " + e);
-            session.view.remove();
+            if (chosen != null) {
+                try {
+                    session.view.remove(); // the animation failed: remove them at once instead
+                } catch (final RuntimeException again) {
+                    this.logger.warn("Could not remove the menu entities of " + session.viewer + " either: " + again);
+                }
+            }
         }
     }
 
