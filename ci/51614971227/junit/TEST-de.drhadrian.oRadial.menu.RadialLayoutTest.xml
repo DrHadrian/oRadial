@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="de.drhadrian.oRadial.menu.RadialLayoutTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-24T15:30:08.634Z" hostname="runnervmee2he" time="0.021">
+  <properties/>
+  <testcase name="lookingAtALabelSelectsItsEntry()" classname="de.drhadrian.oRadial.menu.RadialLayoutTest" time="0.001"/>
+  <testcase name="aViewerRightAboveTheTargetStillGetsARing()" classname="de.drhadrian.oRadial.menu.RadialLayoutTest" time="0.0"/>
+  <testcase name="theViewersRightIsOnTheirRight()" classname="de.drhadrian.oRadial.menu.RadialLayoutTest" time="0.003"/>
+  <testcase name="theClosestOfTwoCandidatesWins()" classname="de.drhadrian.oRadial.menu.RadialLayoutTest" time="0.001"/>
+  <testcase name="labelsGoOnTheOutsideOfTheRing()" classname="de.drhadrian.oRadial.menu.RadialLayoutTest" time="0.0"/>
+  <testcase name="theTopStaysFreeForTheNameTag()" classname="de.drhadrian.oRadial.menu.RadialLayoutTest" time="0.002"/>
+  <testcase name="theEntryLookedAtIsHovered()" classname="de.drhadrian.oRadial.menu.RadialLayoutTest" time="0.001"/>
+  <testcase name="layersBehindASlotStayOnTheViewersLineOfSight()" classname="de.drhadrian.oRadial.menu.RadialLayoutTest" time="0.002"/>
+  <testcase name="lookingBetweenOrAwayHoversNothing()" classname="de.drhadrian.oRadial.menu.RadialLayoutTest" time="0.001"/>
+  <testcase name="theRingFloatsInFrontOfTheTargetFacingTheViewer()" classname="de.drhadrian.oRadial.menu.RadialLayoutTest" time="0.001"/>
+  <testcase name="atLeastOneEntry()" classname="de.drhadrian.oRadial.menu.RadialLayoutTest" time="0.001"/>
+  <testcase name="everySlotIsOnTheRadius()" classname="de.drhadrian.oRadial.menu.RadialLayoutTest" time="0.001"/>
+  <testcase name="entriesGoClockwiseFromHalfAStepRightOfTheTop()" classname="de.drhadrian.oRadial.menu.RadialLayoutTest" time="0.002"/>
+  <testcase name="twoEntriesSitLeftAndRight()" classname="de.drhadrian.oRadial.menu.RadialLayoutTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
