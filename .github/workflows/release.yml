@@ -40,5 +40,8 @@ jobs:
           cd build/libs
           sha256sum "$jar" > "$jar.sha256"
           cat "$jar.sha256"
-          gh release create "$GITHUB_REF_NAME" "$jar" "$jar.sha256" --repo "$GITHUB_REPOSITORY" --verify-tag \
-            --title "oRadial ${GITHUB_REF_NAME#v}" --notes-file ../../notes.md
+          export GH_REPO="$GITHUB_REPOSITORY"
+          # A tag made on GitHub's release page comes with a release already.
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --draft
+          gh release upload "$GITHUB_REF_NAME" "$jar" "$jar.sha256"
+          gh release edit "$GITHUB_REF_NAME" --title "oRadial ${GITHUB_REF_NAME#v}" --notes-file ../../notes.md --draft=false
