@@ -3,8 +3,11 @@ plugins {
     id("xyz.jpenilla.run-paper") version "3.1.0"
 }
 
-// CI builds carry the commit, e.g. 1.0.0-SNAPSHOT+b23e7e6, so /radial version shows which build runs.
-providers.environmentVariable("GITHUB_SHA").orNull?.let { sha -> version = "$version+${sha.take(7)}" }
+// CI builds carry the commit, e.g. 1.0.0+b23e7e6, so /radial version shows which build runs. Releases (built from a
+// tag, .github/workflows/release.yml) don't.
+if (providers.environmentVariable("GITHUB_REF_TYPE").orNull != "tag") {
+    providers.environmentVariable("GITHUB_SHA").orNull?.let { sha -> version = "$version+${sha.take(7)}" }
+}
 
 repositories {
     mavenCentral()

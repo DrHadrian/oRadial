@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-30)
 
 Supported: Paper and Folia 26.3, Java 25.
 
