@@ -39,7 +39,7 @@ oradial:
   # The player menu
   menu:
     # Action bar while the menu is open and nothing is selected
-    hint: "<muted>Look at an icon and left-click · drop key to close"
+    hint: "<muted>Look at an icon and left-click · click beside it to close"
     # Action bar while an entry is selected
     hover: "<hl><entry></hl> <muted>· left-click to choose"
     empty: "<prefix><muted>There is nothing you can do with this player."

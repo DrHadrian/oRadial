@@ -35,7 +35,7 @@ oradial:
     line-2: "<separator>  • </separator>Schleich und rechtsklick einen Spieler, schau ein Symbol an und wähl es mit Linksklick."
 
   menu:
-    hint: "<muted>Schau ein Symbol an und klick links · Droptaste zum Schließen"
+    hint: "<muted>Schau ein Symbol an und klick links · daneben klicken zum Schließen"
     hover: "<hl><entry></hl> <muted>· Linksklick zum Auswählen"
     empty: "<prefix><muted>Mit diesem Spieler kannst du gerade nichts machen."
     unavailable: "<prefix><error>Das Menü kann hier nicht angezeigt werden. Versuch es etwas näher noch mal."
