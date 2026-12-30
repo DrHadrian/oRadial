@@ -7,7 +7,7 @@ Radial menus around players for our vanilla-like SMP: sneak and right-click anot
 ## Overview
 
 - A ring of up to 8 entries floats between you and the player you clicked, facing you. Each entry is an item icon on a dark panel with its name beside it, on the outside of the ring so the player in the middle stays visible. The top stays free for their name tag.
-- The entry you look at grows and gets a blue frame, its label turns into a blue chip, and its name shows on your action bar. Left-click chooses it.
+- The entry you look at grows and gets a coloured frame, its label turns into a coloured chip, and its name shows on your action bar. Left-click chooses it.
 - It feels like a client-side menu: the entries fly out from the centre one after another, selection animates smoothly, a chosen entry pulses before the menu folds back in, and the ring keeps the same size on screen whether you open it from 2 or 5 blocks away.
 - Only you see your menu. Other players and the target see nothing.
 - Built-in entries: **Message** (a clickable `/msg <player> ` line), **Copy name** (a clickable line that copies the name), **Stats** (opens their oStats profile, shown only when oStats is installed and you may see other profiles).
@@ -25,9 +25,9 @@ Radial menus around players for our vanilla-like SMP: sneak and right-click anot
 ## How it works
 
 1. **Open:** sneak and right-click a player within 5 blocks (permission `oradial.command.player-menu`). NPCs, vanished players and you yourself don't open a menu.
-2. **Select:** look at an icon or its label. The icon grows, its panel gets a blue frame, its label turns blue, a very quiet tick plays, and the action bar names it (`Copy name · left-click to choose`).
+2. **Select:** look at an icon or its label. The icon grows, its panel gets a coloured frame, its label is highlighted, a very quiet tick plays, and the action bar names it (`Copy name · left-click to choose`).
 3. **Choose:** left-click. A right-click on the player or a right-click with an item in your hand works too. Clicks in the first few ticks after opening are ignored, so the click that opened the menu never chooses something.
-4. **Close without choosing:** left-click while not looking at an icon, press the drop key, walk away, or wait (20 seconds by default).
+4. **Close without choosing:** left-click beside the icons, press the drop key with an item in your hand (with an empty hand nothing is dropped, so the server notices nothing), walk away, or wait (20 seconds by default).
 
 While the menu is open your clicks don't break, place or use anything, and you can't hurt the player behind the menu by accident. The menu also closes when either player leaves, dies, changes world or is teleported, when the target walks away, and on `/radial reload`.
 
@@ -83,7 +83,7 @@ Entries can have their own `permission` in `config.yml` (the built-in Stats entr
 | `menu.hover-radius` | 0.1-1.5 | `0.35` | How close your line of sight must pass an icon or its label to select it (blocks) |
 | `menu.max-distance` | 2-10 | `5.0` | Furthest distance to open the menu; it closes when you move further away |
 | `menu.timeout-seconds` | 3-300 | `20` | The menu closes by itself after this long |
-| `menu.panels` | true/false | `true` | Dark panel behind each icon, blue when selected |
+| `menu.panels` | true/false | `true` | Dark panel behind each icon, highlighted when selected |
 | `menu.hover-sound` | true/false | `true` | A very quiet tick when your selection moves onto an entry |
 | `menu.labels` | true/false | `true` | Name beside each icon, on the outside of the ring (false: only on the action bar) |
 | `menu.entries` | entries | Message, Copy name, Stats | The entries, clockwise from the top right, at most 8 |

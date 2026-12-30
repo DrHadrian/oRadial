@@ -34,7 +34,7 @@ import java.util.function.Consumer;
  * Shows a menu with display entities that only the viewer can see. Per entry:
  * <ul>
  *   <li>a dark square panel ({@link TextDisplay} background of one space),</li>
- *   <li>a blue frame behind the panel, only visible while the entry is selected,</li>
+ *   <li>a coloured frame behind the panel, only visible while the entry is selected,</li>
  *   <li>the item icon ({@link ItemDisplay}, flat GUI look),</li>
  *   <li>the label, a chip beside the icon on the outside of the ring.</li>
  * </ul>
@@ -76,7 +76,7 @@ public final class DisplayMenuViews implements MenuViews {
     private static final double PANEL_DEPTH = 0.03;
     private static final double FRAME_DEPTH = 0.05;
 
-    /** Panels and labels: a near-black glass. A selected panel lightens, a selected label turns blue. */
+    /** Panels and labels: a near-black glass. A selected panel lightens, a selected label takes the accent colour. */
     private static final Color GLASS = Color.fromARGB(0xC8, 0x12, 0x14, 0x19);
     private static final Color GLASS_SELECTED = Color.fromARGB(0xE0, 0x22, 0x27, 0x30);
     private static final Color ACCENT = Color.fromARGB(0xF0, Palette.PRIMARY.red(), Palette.PRIMARY.green(), Palette.PRIMARY.blue());

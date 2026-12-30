@@ -16,7 +16,7 @@ prefix-name: Radial
 
 # The player menu: sneak and right-click another player (permission oradial.command.player-menu).
 # Icons float in a ring in front of them that only you can see. Look at an icon and left-click to
-# choose it; left-click on nothing or press the drop key to close the menu.
+# choose it; left-click beside the icons to close the menu (or press the drop key with an item in your hand).
 menu:
   # Only open on sneak + right-click (false: every right-click on a player opens it).
   require-sneak: true
@@ -31,7 +31,7 @@ menu:
   max-distance: 5.0
   # The menu closes by itself after this many seconds (3-300).
   timeout-seconds: 20
-  # A dark panel behind each icon, highlighted in blue when selected.
+  # A dark panel behind each icon, highlighted when selected.
   panels: true
   # A label beside each icon, on the outside of the ring (false: only the selected one is named, on the action bar).
   labels: true
