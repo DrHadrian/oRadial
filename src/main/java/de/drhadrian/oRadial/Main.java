@@ -82,12 +82,21 @@ public class Main extends JavaPlugin {
     @Override
     public void onDisable() {
         if (this.menus != null) {
-            this.menus.closeAll(); // menu entities are never saved, so the ones that can't be removed here vanish on shutdown
+            this.disableStep("close the open menus", this.menus::closeAll);
         }
         if (this.translations != null) {
-            this.translations.unload();
+            this.disableStep("unload the lang files", this.translations::unload);
         }
         Threads.install(null);
+    }
+
+    /** One step of {@link #onDisable()}: a failure is logged and the remaining steps still run. */
+    private void disableStep(final String what, final Runnable step) {
+        try {
+            step.run();
+        } catch (final RuntimeException | LinkageError e) {
+            this.getSLF4JLogger().error("Could not " + what + " while disabling; the rest goes on.", e);
+        }
     }
 
     /**

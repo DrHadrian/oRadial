@@ -286,6 +286,25 @@ class MenuServiceTest extends PluginTestBase {
     // ------------------------------------------------------------------ closing
 
     @Test
+    void closingEverythingWhileTheServerStopsOnlyForgetsTheMenus() {
+        this.openMenu();
+        this.menus().stoppingCheck(() -> true);
+        this.menus().closeAll(); // Folia can't remove entities from its shutdown thread; they are never saved anyway
+        assertFalse(this.menus().isOpen(this.viewer.getUniqueId()));
+        assertEquals(0, this.views().last().removed, "nothing touched while stopping");
+        this.ticks(40);
+        assertEquals(0, this.views().last().removed, "and nothing later either");
+    }
+
+    @Test
+    void closingEverythingRemovesTheMenus() {
+        this.openMenu();
+        this.menus().closeAll();
+        assertFalse(this.menus().isOpen(this.viewer.getUniqueId()));
+        assertEquals(1, this.views().last().removed);
+    }
+
+    @Test
     void closesAfterTheTimeout() throws Exception {
         this.useConfig("menu.timeout-seconds", 3);
         this.openMenu();
