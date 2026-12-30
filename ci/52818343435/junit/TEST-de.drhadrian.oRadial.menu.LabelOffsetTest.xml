@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="de.drhadrian.oRadial.menu.LabelOffsetTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-30T18:59:20.001Z" hostname="ip-10-0-135-14" time="0.007">
+  <properties/>
+  <testcase name="theLabelReachesFurtherThanTheIcon()" classname="de.drhadrian.oRadial.menu.LabelOffsetTest" time="0.001"/>
+  <testcase name="bottomLabelsHangBelowTheIcon()" classname="de.drhadrian.oRadial.menu.LabelOffsetTest" time="0.004"/>
+  <testcase name="everythingGrowsWithTheMenusScale()" classname="de.drhadrian.oRadial.menu.LabelOffsetTest" time="0.0"/>
+  <testcase name="sideLabelsStartPastTheIconAndLongerOnesMoveFurther()" classname="de.drhadrian.oRadial.menu.LabelOffsetTest" time="0.0"/>
+  <testcase name="narrowLettersAreNarrower()" classname="de.drhadrian.oRadial.menu.LabelOffsetTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
