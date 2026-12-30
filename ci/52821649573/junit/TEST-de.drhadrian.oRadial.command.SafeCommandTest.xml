@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="de.drhadrian.oRadial.command.SafeCommandTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-30T19:17:28.470Z" hostname="runnervmee2he" time="0.007">
+  <properties/>
+  <testcase name="syntaxErrorsAreNotSwallowed()" classname="de.drhadrian.oRadial.command.SafeCommandTest" time="0.003"/>
+  <testcase name="normalResultsPassThrough()" classname="de.drhadrian.oRadial.command.SafeCommandTest" time="0.001"/>
+  <testcase name="runtimeExceptionsAreHandledAndReturnZero()" classname="de.drhadrian.oRadial.command.SafeCommandTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
