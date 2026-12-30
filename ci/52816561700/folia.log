@@ -1,0 +1,172 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.8.0-bin.zip
+..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%...............90%..............100%
+
+Welcome to Gradle 9.8.0!
+
+Here are the highlights of this release:
+ - Java 27 support
+ - Maven mirror settings reuse
+ - Linked problem locations in build output
+
+For more details see https://docs.gradle.org/9.8.0/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Calculating task graph as no cached configuration is available for tasks: runFolia
+> Task :processResources
+> Task :compileJava
+> Task :classes
+> Task :jar
+
+> Task :runFolia
+Fetching latest Folia build for version 26.3...
+Latest build for 26.3 is 31.
+Downloading Folia 26.3 build 31...
+Done downloading Folia, took 0.355s.
+Verified SHA256 hash of downloaded jar.
+Starting Folia...
+
+Downloading mojang_26.3.jar
+Applying patches
+Starting org.bukkit.craftbukkit.Main
+2026-12-30T18:56:44.103061891Z ServerMain WARN Advanced terminal features are not available in this environment
+[18:56:44 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Linux 7.0.0-1024-azure (amd64)
+[18:56:44 INFO]: [bootstrap] Loading Folia 26.3-31-ver/26.3.x@78a3f62 (2026-12-12T21:23:05Z) for Minecraft 26.3
+[18:56:44 INFO]: [PluginInitializerManager] Initializing plugins...
+[18:56:44 INFO]: [PluginInitializerManager] Initialized 1 plugin
+[18:56:44 INFO]: [PluginInitializerManager] Bukkit plugins (1):
+ - oRadial (1.0.0-SNAPSHOT+7a9a42a)
+[18:56:47 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[18:56:48 INFO]: [com.destroystokyo.paper.profile.PaperServicesDiscoveryService] Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[18:56:48 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 455.9ms
+[18:56:48 INFO]: Found new data pack paper, loading it automatically
+[18:56:49 INFO]: No existing world data, creating new world
+[18:56:49 INFO]: Loaded 1866 advancements
+[18:56:49 INFO]: Starting minecraft server version 26.3
+[18:56:49 INFO]: Loading properties
+[18:56:49 INFO]: This server is running Folia version 26.3-31-ver/26.3.x@78a3f62 (2026-12-12T21:23:05Z) (Implementing API version 26.3.build.31-stable)
+[18:56:49 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[18:56:49 INFO]: Server Ping Player Sample Count: 12
+[18:56:49 INFO]: Using 4 threads for Netty based IO
+[18:56:50 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[18:56:50 INFO]: [ca.spottedleaf.moonrise.common.util.FMA] FMA supported: true (CPU feature flag)
+[18:56:50 INFO]: [io.papermc.paper.threadedregions.TickRegions] Initialised EDF Folia scheduler with initial 1 target thread(s)
+[18:56:50 INFO]: Default game type: SURVIVAL
+[18:56:50 INFO]: Generating keypair
+[18:56:50 INFO]: Starting Minecraft server on *:25565
+[18:56:50 INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[18:56:50 INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
+[18:56:50 INFO]: [oRadial] Loading server plugin oRadial v1.0.0-SNAPSHOT+7a9a42a
+[18:56:50 INFO]: Preparing level "world"
+[18:56:50 INFO]: Selecting spawn point for level 'minecraft:overworld'...
+[18:56:53 INFO]: Selecting spawn point for level 'minecraft:the_nether'...
+[18:56:53 INFO]: Selecting spawn point for level 'minecraft:the_end'...
+[18:56:54 INFO]: Loading 0 persistent chunks for level 'minecraft:overworld'...
+[18:56:54 INFO]: Preparing spawn area: 100%
+[18:56:54 INFO]: Prepared spawn area in 3319 ms
+[18:56:54 INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
+[18:56:54 INFO]: Preparing spawn area: 100%
+[18:56:54 INFO]: Prepared spawn area in 674 ms
+[18:56:54 INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
+[18:56:54 INFO]: Preparing spawn area: 100%
+[18:56:54 INFO]: Prepared spawn area in 184 ms
+[18:56:54 INFO]: Done preparing level "world" (3.533s)
+[18:56:54 INFO]: [oRadial] Enabling oRadial v1.0.0-SNAPSHOT+7a9a42a
+[18:56:54 INFO]: [oRadial] oRadial 1.0.0-SNAPSHOT+7a9a42a enabled.
+[18:56:54 INFO]: [oRadial] Startup checks: 5 OK, 0 warnings, 0 failed (8 ms)
+[18:56:54 INFO]: [spark] The spark plugin has been preferred but was not loaded. The bundled spark profiler will enabled instead.
+[18:56:54 INFO]: [spark] The spark profiler will not be enabled because it is currently disabled in the configuration.
+[18:56:54 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[18:56:54 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[18:56:54 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[18:56:54 INFO]: Done (10.661s)! For help, type "help"
+[18:56:55 INFO]: Radial » Commands
+[18:56:55 INFO]:   • /radial help – Shows all commands you can use.
+[18:56:55 INFO]:   • /radial info – Shows what this plugin does.
+[18:56:55 INFO]:   • /radial version – Shows the plugin and server version.
+[18:56:55 INFO]:   • /radial reload – Reloads the configuration and language files.
+[18:56:55 INFO]:   • /radial status – Shows the plugin's status and diagnostics.
+[18:56:59 INFO]: Radial » Commands
+[18:56:59 INFO]:   • /radial help – Shows all commands you can use.
+[18:56:59 INFO]:   • /radial info – Shows what this plugin does.
+[18:56:59 INFO]:   • /radial version – Shows the plugin and server version.
+[18:56:59 INFO]:   • /radial reload – Reloads the configuration and language files.
+[18:56:59 INFO]:   • /radial status – Shows the plugin's status and diagnostics.
+[18:57:03 INFO]: Radial » Radial: a menu of icons around other players, only visible to you.
+[18:57:03 INFO]:   • Sneak and right-click a player, look at an icon and left-click to choose it.
+[18:57:03 INFO]: Version 1.0.0-SNAPSHOT+7a9a42a · by DrHadrian
+[18:57:07 INFO]: Radial » oRadial 1.0.0-SNAPSHOT+7a9a42a on Folia 26.3 · by DrHadrian
+[18:57:11 INFO]: Radial » Status
+[18:57:11 INFO]:   • Version: 1.0.0-SNAPSHOT+7a9a42a on Folia 26.3 ✔
+[18:57:11 INFO]:   • Language files: de, en ✔
+[18:57:11 INFO]:   • Config: No problems ✔
+[18:57:11 INFO]:   • Dependencies: oStats not installed (entries hidden) ✔
+[18:57:11 INFO]:   • Player menu: 3 entries · 0 open ✔
+[18:57:11 INFO]: OK: 5 · Warnings: 0 · Failed: 0 · 0 ms
+[18:57:19 INFO]: [oRadial] CONSOLE reloaded the configuration.
+[18:57:19 INFO]: [oRadial] Reload checks: 5 OK, 0 warnings, 0 failed (0 ms)
+[18:57:19 INFO]: Radial » Configuration and language files reloaded.
+[18:57:25 INFO]: Radial » Status
+[18:57:25 INFO]:   • Version: 1.0.0-SNAPSHOT+7a9a42a on Folia 26.3 ✔
+[18:57:25 INFO]:   • Language files: de, en ✔
+[18:57:25 INFO]:   • Config: No problems ✔
+[18:57:25 INFO]:   • Dependencies: oStats not installed (entries hidden) ✔
+[18:57:25 INFO]:   • Player menu: 3 entries · 0 open ✔
+[18:57:25 INFO]: OK: 5 · Warnings: 0 · Failed: 0 · 0 ms
+[18:57:33 INFO]: System chat: Incorrect argument for command
+radial bogus<--[HERE]
+[18:57:37 INFO]: System chat: Stopping the server
+[18:57:37 INFO]: [RegionShutdownThread] Awaiting scheduler termination for 60s...
+[18:57:37 INFO]: [RegionShutdownThread] Scheduler halted
+[18:57:37 INFO]: Stopping server
+[18:57:37 INFO]: [oRadial] Disabling oRadial v1.0.0-SNAPSHOT+7a9a42a
+[18:57:37 INFO]: [RegionShutdownThread] Halting chunk systems...
+[18:57:37 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:overworld'
+[18:57:37 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:overworld'
+[18:57:37 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_nether'
+[18:57:37 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_nether'
+[18:57:37 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_end'
+[18:57:37 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_end'
+[18:57:37 INFO]: [RegionShutdownThread] Halted chunk systems
+[18:57:37 INFO]: [RegionShutdownThread] Finishing pending teleports...
+[18:57:37 INFO]: [RegionShutdownThread] Finished pending teleports
+[18:57:37 INFO]: [RegionShutdownThread] Saving all worlds
+[18:57:37 INFO]: [RegionShutdownThread] Saving world data for world 'minecraft:overworld'
+[18:57:37 INFO]: [RegionShutdownThread] Closing player inventories...
+[18:57:37 INFO]: [RegionShutdownThread] Closed player inventories
+[18:57:37 INFO]: [RegionShutdownThread] Saving chunks...
+[18:57:37 INFO]: [RegionShutdownThread] Saved chunks
+[18:57:37 INFO]: [RegionShutdownThread] Saving level data...
+[18:57:37 INFO]: [RegionShutdownThread] Saved level data
+[18:57:37 INFO]: [RegionShutdownThread] Saved world data for world 'minecraft:overworld'
+[18:57:37 INFO]: [RegionShutdownThread] Saving world data for world 'minecraft:the_nether'
+[18:57:37 INFO]: [RegionShutdownThread] Closing player inventories...
+[18:57:37 INFO]: [RegionShutdownThread] Closed player inventories
+[18:57:37 INFO]: [RegionShutdownThread] Saving chunks...
+[18:57:37 INFO]: [RegionShutdownThread] Saved chunks
+[18:57:37 INFO]: [RegionShutdownThread] Saving level data...
+[18:57:37 INFO]: [RegionShutdownThread] Saved level data
+[18:57:37 INFO]: [RegionShutdownThread] Saved world data for world 'minecraft:the_nether'
+[18:57:37 INFO]: [RegionShutdownThread] Saving world data for world 'minecraft:the_end'
+[18:57:37 INFO]: [RegionShutdownThread] Closing player inventories...
+[18:57:37 INFO]: [RegionShutdownThread] Closed player inventories
+[18:57:37 INFO]: [RegionShutdownThread] Saving chunks...
+[18:57:37 INFO]: [RegionShutdownThread] Saved chunks
+[18:57:37 INFO]: [RegionShutdownThread] Saving level data...
+[18:57:37 INFO]: [RegionShutdownThread] Saved level data
+[18:57:37 INFO]: [RegionShutdownThread] Saved world data for world 'minecraft:the_end'
+[18:57:37 INFO]: [RegionShutdownThread] Saved all worlds
+[18:57:37 INFO]: [RegionShutdownThread] Saving global world data...
+[18:57:37 INFO]: [RegionShutdownThread] Saved global world data.
+[18:57:37 INFO]: [RegionShutdownThread] Saving all player data...
+[18:57:37 INFO]: [RegionShutdownThread] Saved all player data
+[18:57:37 INFO]: Waiting for all RegionFile I/O tasks to complete...
+[18:57:37 INFO]: All RegionFile I/O tasks to complete
+[18:57:37 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+[18:57:37 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798656976938.json
+
+BUILD SUCCESSFUL in 1m 27s
+4 actionable tasks: 4 executed
+Configuration cache entry stored.
