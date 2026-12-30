@@ -12,3 +12,4 @@ Supported: Paper and Folia 26.3, Java 25.
 - English and German messages.
 - Client-mod feel: entries fly out one after another, smooth selection with a blue frame and label chip, a pulse on the chosen entry, closing animation, constant size on screen at any distance; labels are selectable too.
 - New shared sound `Sounds.HOVER` (a very quiet click when the selection moves onto an entry), switchable with `menu.hover-sound`.
+- CI boots a real Paper and a real Folia server with the plugin and runs `/radial` commands from the console; `./gradlew runFolia` starts a local Folia test server.
