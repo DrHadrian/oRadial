@@ -4,6 +4,9 @@
 
 Supported: Paper and Folia 26.3, Java 25.
 
+### Changed
+- **Chat colours: the o-net raspberry palette** (decided 24 Dec 2026), the same as the o-net website's dark mode: `<primary>` #F2798F, `<hl>` #EAEBEF (white), `<success>` #74D3B3, `<error>` #FFA474, `<warn>` #F2C14E, `<muted>` #909298, base text #BABDC6; `<separator>` stays #555555. Shared class `Palette` changed; the new shared `PaletteColoursTest` checks it against a copy of the website's `colours.json` (`src/test/resources/kit/`). Language files are unchanged.
+
 ### Added
 - Player menu: sneak and right-click a player to open a ring of up to 8 icons only you can see. Look at an icon and left-click to choose it.
 - Built-in entries: Message (suggests `/msg <player> `), Copy name, Stats (opens the oStats profile when oStats is installed).
