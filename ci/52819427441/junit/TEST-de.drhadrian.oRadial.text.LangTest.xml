@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="de.drhadrian.oRadial.text.LangTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-30T19:04:58.959Z" hostname="runnervmee2he" time="0.282">
+  <properties/>
+  <testcase name="argumentsAreInserted()" classname="de.drhadrian.oRadial.text.LangTest" time="0.017"/>
+  <testcase name="messagesRenderInTheClientLanguageWithThePrefix()" classname="de.drhadrian.oRadial.text.LangTest" time="0.016"/>
+  <testcase name="extraLanguageFilesAreLoadedAndCompleted()" classname="de.drhadrian.oRadial.text.LangTest" time="0.039"/>
+  <testcase name="unknownTagsFallBackToTheBundledValue()" classname="de.drhadrian.oRadial.text.LangTest" time="0.042"/>
+  <testcase name="missingKeysAreAddedToTheAdminFileKeepingEditedValues()" classname="de.drhadrian.oRadial.text.LangTest" time="0.036"/>
+  <testcase name="reloadReplacesTheStoreAndDisableRemovesIt()" classname="de.drhadrian.oRadial.text.LangTest" time="0.035"/>
+  <testcase name="unreadableFileIsReportedAndNeverOverwritten()" classname="de.drhadrian.oRadial.text.LangTest" time="0.024"/>
+  <testcase name="valuesThatAreNotTextFallBack()" classname="de.drhadrian.oRadial.text.LangTest" time="0.026"/>
+  <testcase name="bundledFilesLoadWithoutProblems()" classname="de.drhadrian.oRadial.text.LangTest" time="0.021"/>
+  <testcase name="prefixUsesThePaletteAndTheConfiguredName()" classname="de.drhadrian.oRadial.text.LangTest" time="0.023"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
